@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flexible Pavement Studio | v5</title>
+<style>
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#17243a;--muted:#66758b;--line:#dbe3ed;--blue:#175cd3;--blue2:#eaf1ff;--green:#087443;--amber:#8a4b08;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#102a56,#1763d6);color:#fff;padding:25px max(18px,calc((100% - 1180px)/2))}
+header h1{margin:0;font-size:26px}header p{margin:5px 0 0;color:#dbeafe}
+main{max-width:1180px;margin:22px auto;padding:0 15px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{border:0;border-radius:10px;padding:10px 15px;background:#e8eef7;color:#1e3558;font:inherit;font-weight:700;cursor:pointer}
+button.primary{background:var(--blue);color:white}button:disabled{opacity:.55;cursor:not-allowed}
+.tab.active{background:var(--blue);color:white}.panel{display:none}.panel.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #102a5608}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:15px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;color:#34445e;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid #b5ceff;border-color:var(--blue)}
+.hint{font-size:12px;color:var(--muted)}.note{background:#fff7e8;border:1px solid #f0d29c;color:#744b00;border-radius:10px;padding:11px;margin:12px 0}
+.success{background:#ecfdf3;border:1px solid #abefc6;color:#05603a;border-radius:10px;padding:11px;margin:12px 0}
+.error{background:#fff1f0;border:1px solid #fecdca;color:#912018;border-radius:10px;padding:11px;margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:center;vertical-align:middle}th{background:#f1f5fa}
+.tablewrap{overflow:auto}td input{min-width:90px;padding:7px}
+.metric{font-size:26px;font-weight:850;color:var(--green);direction:ltr;text-align:right}
+.kpi{background:#f8fbff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi label{color:var(--muted)}.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+.step{padding:10px 12px;border-right:3px solid #9bbcf5;background:#f7faff;border-radius:8px;margin:7px 0}
+.muted{color:var(--muted)}.small{font-size:12px}
+#sectionSketch{width:100%;max-width:700px;display:block;margin:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media print{header,.tabs,.no-print,button{display:none!important}body{background:white}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}main{max-width:none;margin:0}}
+</style>
+</head>
+<body>
+<header><h1>Flexible Pavement Studio</h1><p>منصة مبسطة لحساب المرور وتصميم الرصف المرن وإعداد تقرير التصميم</p></header>
+<main>
+<div class="tabs no-print">
+<button class="tab active" data-tab="start">ابدأ</button>
+<button class="tab" data-tab="traffic">حساب المرور W18</button>
+<button class="tab" data-tab="design">التصميم الإنشائي</button>
+<button class="tab" data-tab="cost">الكميات والتكلفة</button>
+<button class="tab" data-tab="soil">بيانات التربة</button>
+<button class="tab" data-tab="report">التقرير</button>
+</div>
+
+<section id="start" class="panel active">
+<div class="card">
+<h2>مرحباً بك في Flexible Pavement Studio</h2>
+<p>يساعدك التطبيق على الانتقال من بيانات المرور والتربة إلى حساب الرقم الإنشائي والسماكات المقترحة لطبقات الرصف المرن.</p>
+<div class="grid">
+<div class="kpi"><b>1. بيانات المرور</b><p class="small muted">أدخل AADT والنمو والتوزيع المروري ومعاملات ESAL للمركبات.</p></div>
+<div class="kpi"><b>2. بيانات التصميم</b><p class="small muted">أدخل Reliability وSo وΔPSI ومعاملات المواد وMR لكل طبقة داعمة.</p></div>
+<div class="kpi"><b>3. النتائج</b><p class="small muted">احسب SN المطلوب والسماكات، ثم راجع التحقق والتقرير.</p></div>
+</div>
+<div class="note"><b>قبل البدء:</b> لا توجد قيمة واحدة صحيحة لمعاملات LEF أو معاملات الطبقات أو حدود السماكات لجميع المشاريع. أدخل القيم المناسبة لمشروعك ومواصفاته، وتأكد من الوحدات.</div>
+<h3>مصطلحات أساسية</h3>
+<table><tr><th>المصطلح</th><th>المعنى</th></tr>
+<tr><td>AADT</td><td>متوسط عدد المركبات اليومي السنوي</td></tr>
+<tr><td>W18 / ESAL</td><td>عدد الأحمال المحورية المكافئة التراكمي خلال فترة التصميم</td></tr>
+<tr><td>MR</td><td>معامل المرونة الارتدادي للتربة أو المادة</td></tr>
+<tr><td>SN</td><td>الرقم الإنشائي الذي يمثل قدرة تركيب الرصف على تحمل المرور</td></tr>
+<tr><td>LEF / VDF</td><td>معامل تحويل المركبة أو مجموعة المحاور إلى أحمال مكافئة</td></tr></table>
+</div>
+</section>
+
+<section id="traffic" class="panel">
+<div class="card">
+<h2>أولاً: حساب أحمال المرور المكافئة W18</h2>
+<p class="hint">أدخل بيانات المرور. يُستخدم معامل VDF كعدد ESAL المكافئ لكل مركبة من الفئة المحددة، لذلك لا تضربه بعدد المحاور مرة أخرى. اكتب تكوين المحاور للتوثيق فقط.</p>
+<div class="grid">
+<div><label>AADT (مركبة/يوم، الاتجاهان)</label><input id="aadt" type="number" min="0" value="12000"></div>
+<div><label>معدل النمو السنوي (%)</label><input id="growth" type="number" step=".1" value="4"></div>
+<div><label>فترة التصميم (سنة)</label><input id="years" type="number" min="1" value="20"></div>
+<div><label>DDF – معامل توزيع الاتجاه</label><input id="ddf" type="number" min="0" max="1" step=".01" value=".5"></div>
+<div><label>LDF – معامل توزيع المسرب</label><input id="ldf" type="number" min="0" max="1" step=".01" value=".9"></div>
+<div><label>Growth Factor (اختياري)</label><input id="gfManual" type="number" min="0" step=".0001" placeholder="اتركه فارغاً ليُحسب تلقائياً"></div>
+</div>
+<h3>فئات المركبات</h3>
+<div class="tablewrap"><table id="trafficTable"><thead><tr><th>الفئة</th><th>نسبة المركبات %</th><th>تكوين المحاور</th><th>VDF (ESAL/vehicle)</th><th>ESAL للفئة</th><th class="no-print">حذف</th></tr></thead><tbody></tbody></table></div>
+<div class="actions no-print"><button id="addVehicle">إضافة فئة</button><button id="resetTraffic">استعادة بيانات المثال التوضيحي</button><button class="primary" id="calcTraffic">احسب W18</button></div>
+<div id="trafficOutput"></div>
+<div class="note">تنبيه: قيم VDF الافتراضية داخل المثال توضيحية فقط وليست معاملات معتمدة. استبدلها بقيم مشروعك. مجموع نسب الفئات يجب أن يساوي 100% تقريباً.</div>
+</div>
+</section>
+
+<section id="design" class="panel">
+<div class="card">
+<h2>ثانياً: التصميم الإنشائي وفق معادلة AASHTO 1993</h2>
+<div class="grid">
+<div><label>W18 – الأحمال المكافئة التراكمية</label><input id="w18" type="number" min="1" value="3000000"></div>
+<div><label>Reliability (%)</label><input id="rel" type="number" min="50" max="99.9" value="90" step=".1"></div>
+<div><label>Overall Standard Deviation – So</label><input id="so" type="number" min=".1" max="1" value=".45" step=".01"></div>
+<div><label>ΔPSI – فقدان قابلية الخدمة</label><input id="dpsi" type="number" min=".1" max="3" value="1.7" step=".1"></div>
+<div><label>MR للتربة Subgrade (psi)</label><input id="mrSubgrade" type="number" min="100" value="10000"></div>
+<div><label>MR لطبقة Subbase (psi)</label><input id="mrSubbase" type="number" min="100" value="15000"></div>
+<div><label>MR لطبقة Base (psi)</label><input id="mrBase" type="number" min="100" value="30000"></div>
+</div>
+<h3>خصائص طبقات الرصف</h3>
+<div class="grid">
+<div><label>a1 – معامل طبقة Asphalt</label><input id="a1" type="number" min=".01" max="1" step=".01" value=".44"></div>
+<div><label>a2 – معامل طبقة Base</label><input id="a2" type="number" min=".01" max="1" step=".01" value=".14"></div>
+<div><label>a3 – معامل طبقة Subbase</label><input id="a3" type="number" min=".01" max="1" step=".01" value=".11"></div>
+<div><label>m2 – معامل تصريف Base</label><input id="m2" type="number" min=".1" max="2" step=".05" value="1"></div>
+<div><label>m3 – معامل تصريف Subbase</label><input id="m3" type="number" min=".1" max="2" step=".05" value="1"></div>
+<div><label>تقريب السماكات (inch)</label><select id="increment"><option value=".25">0.25</option><option value=".5" selected>0.50</option><option value="1">1.00</option></select></div>
+</div>
+<h3>الحدود الدنيا للسماكات</h3>
+<div class="grid">
+<div><label>Asphalt minimum (inch)</label><input id="minAsphalt" type="number" min="0" value="3"></div>
+<div><label>Base minimum (inch)</label><input id="minBase" type="number" min="0" value="6"></div>
+<div><label>Subbase minimum (inch)</label><input id="minSubbase" type="number" min="0" value="6"></div>
+</div>
+<div class="actions no-print"><button id="copyW18">جلب W18 من حساب المرور</button><button class="primary" id="calcDesign">احسب التصميم</button></div>
+<div id="designOutput"></div>
+</div>
+</section>
+
+<section id="cost" class="panel">
+<div class="card"><h2>ثالثاً: كميات المواد والتكلفة التقديرية</h2>
+<p class="hint">يُستخدم التصميم المحسوب في تبويب التصميم. أدخل أبعاد الطريق وأسعار المواد لكل متر مكعب.</p>
+<div class="grid">
+<div><label>طول الطريق (m)</label><input id="roadLength" type="number" value="1000" min="0"></div>
+<div><label>العرض الكلي (m)</label><input id="roadWidth" type="number" value="7.3" min="0"></div>
+<div><label>سعر Asphalt لكل m³</label><input id="costAsphalt" type="number" value="120" min="0"></div>
+<div><label>سعر Base لكل m³</label><input id="costBase" type="number" value="45" min="0"></div>
+<div><label>سعر Subbase لكل m³</label><input id="costSubbase" type="number" value="30" min="0"></div>
+</div>
+<div class="actions no-print"><button class="primary" id="calcCost">احسب الكميات والتكلفة</button></div><div id="costOutput"></div>
+<div class="note">التقدير يشمل حجم المواد النظري فقط. لا يشمل النقل أو الهدر أو الدمك أو الضرائب أو أعمال التجهيز والتصريف.</div>
+</div>
+</section>
+
+<section id="soil" class="panel">
+<div class="card"><h2>رابعاً: إدخال بيانات تقرير التربة</h2>
+<p>يمكن إدخال القيم يدوياً أو محاولة استخراج نص من ملف PDF قابل للتحديد أو TXT.</p>
+<div class="grid">
+<div><label>CBR (%)</label><input id="soilCBR" type="number" min="0" step=".1" placeholder="مثلاً 8"></div>
+<div><label>MR للتربة (psi)</label><input id="soilMR" type="number" min="0" step="1" placeholder="مثلاً 10000"></div>
+<div><label>Liquid Limit – LL (%)</label><input id="soilLL" type="number" min="0" step=".1"></div>
+<div><label>Plastic Limit – PL (%)</label><input id="soilPL" type="number" min="0" step=".1"></div>
+<div><label>Plasticity Index – PI (%)</label><input id="soilPI" type="number" min="0" step=".1"></div>
+</div>
+<h3>استخراج أولي من ملف</h3><input type="file" id="soilFile" accept=".pdf,.txt">
+<div class="actions no-print"><button class="primary" id="extractSoil">اقرأ الملف وحاول استخراج القيم</button><button id="applySoilMR">استخدم MR في التصميم</button></div>
+<div id="soilOutput"></div>
+<div class="note">هذه النسخة لا تتضمن OCR للصفحات المصوّرة ولا تحليل AI. استخراج النص لا يضمن فهم الجداول أو الوحدات أو سياق النتائج؛ راجع القيم يدوياً قبل استخدامها. لا تُحوّل CBR إلى MR تلقائياً لأن العلاقة تعتمد على نوع التربة والمرجع.</div>
+</div>
+</section>
+
+<section id="report" class="panel">
+<div class="card"><h2>خامساً: تقرير التصميم</h2>
+<div class="actions no-print"><button class="primary" id="refreshReport">إنشاء / تحديث التقرير</button><button onclick="window.print()">طباعة أو حفظ PDF</button></div>
+<div id="reportContent"><p class="muted">احسب المرور والتصميم أولاً ثم أنشئ التقرير.</p></div>
+</div>
+</section>
+<div class="note"><b>حدود الاستخدام:</b> النتائج تعليمية ومبدئية. يجب مراجعة المدخلات، معاملات المواد، متطلبات المواصفات المحلية، قيود السماكات، والتحقق من الحسابات قبل أي اعتماد هندسي أو تنفيذ. لا يحل التطبيق محل مراجعة مهندس مختص.</div>
+</main>
+<footer>Flexible Pavement Studio v5 · واجهة عربية · يعمل على المتصفح</footer>
+<script>
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+let trafficData=null, designData=null, costData=null;
+const defaults=[
+{name:'Passenger cars',pct:50,axles:'2 axles',vdf:0.00002},
+{name:'2-axle trucks',pct:33,axles:'2 axles',vdf:0.01043},
+{name:'3-axle trucks',pct:17,axles:'3 axles',vdf:0.0877}
+];
+let vehicles=defaults.map(x=>({...x}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+function renderVehicles(){let tb=$('trafficTable').querySelector('tbody');tb.innerHTML='';vehicles.forEach((v,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td><input data-i="${i}" data-k="name" value="${v.name.replace(/"/g,'&quot;')}"></td><td><input type="number" min="0" max="100" step=".1" data-i="${i}" data-k="pct" value="${v.pct}"></td><td><input data-i="${i}" data-k="axles" value="${v.axles.replace(/"/g,'&quot;')}"></td><td><input type="number" min="0" step="any" data-i="${i}" data-k="vdf" value="${v.vdf}"></td><td id="vehicleEsal${i}">—</td><td class="no-print"><button data-remove="${i}">حذف</button></td>`;tb.appendChild(tr)});
+tb.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{let i=+inp.dataset.i,k=inp.dataset.k;vehicles[i][k]=k==='name'||k==='axles'?inp.value:Number(inp.value)}));
+tb.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{vehicles.splice(+b.dataset.remove,1);renderVehicles()}))}
+renderVehicles();
+$('addVehicle').onclick=()=>{vehicles.push({name:'فئة جديدة',pct:0,axles:'',vdf:0});renderVehicles()};
+$('resetTraffic').onclick=()=>{vehicles=defaults.map(x=>({...x}));renderVehicles()};
+function gfCalc(rate,years){if(years<=0)return 0;if(Math.abs(rate)<1e-12)return years;return (Math.pow(1+rate,years)-1)/rate}
+function fmt(n,d=0){return Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})}
+$('calcTraffic').onclick=()=>{
+let aadt=val('aadt'),g=val('growth')/100,years=val('years'),ddf=val('ddf'),ldf=val('ldf'),manual=$('gfManual').value.trim();
+if(aadt<=0||years<=0||g<=-1||ddf<0||ddf>1||ldf<0||ldf>1){$('trafficOutput').innerHTML='<div class="error">تحقق من AADT وفترة التصميم ومعدل النمو وDDF وLDF.</div>';return}
+let pctSum=vehicles.reduce((s,v)=>s+Number(v.pct||0),0);
+if(Math.abs(pctSum-100)>0.5){$('trafficOutput').innerHTML=`<div class="error">مجموع نسب فئات المركبات = ${pctSum.toFixed(1)}%. يجب أن يكون قريباً من 100%.</div>`;return}
+if(vehicles.some(v=>v.pct<0||v.vdf<0)){ $('trafficOutput').innerHTML='<div class="error">النسب ومعاملات VDF يجب ألا تكون سالبة.</div>';return}
+let gf=manual?Number(manual):gfCalc(g,years);if(!Number.isFinite(gf)||gf<0){$('trafficOutput').innerHTML='<div class="error">قيمة Growth Factor غير صالحة.</div>';return}
+let trafficDesignLane=aadt*ddf*ldf, factor=trafficDesignLane*365*gf, total=0, rows=[];
+vehicles.forEach((v,i)=>{let e=factor*(v.pct/100)*v.vdf;total+=e;rows.push({name:v.name,pct:v.pct,axles:v.axles,vdf:v.vdf,esal:e});let cell=$('vehicleEsal'+i);if(cell)cell.textContent=fmt(e)});
+trafficData={aadt,g,years,ddf,ldf,gf,trafficDesignLane,w18:total,rows};
+$('trafficOutput').innerHTML=`<div class="grid"><div class="kpi"><label>Growth Factor</label><div class="metric">${gf.toFixed(4)}</div></div><div class="kpi"><label>Design-lane AADT</label><div class="metric">${fmt(trafficDesignLane)}</div></div><div class="kpi"><label>Design ESAL – W18</label><div class="metric">${fmt(total)}</div></div></div>
+<h3>طريقة الحساب</h3><div class="step">1. معامل النمو: GF = [(1 + r)<sup>n</sup> − 1] / r = ${gf.toFixed(5)}.</div>
+<div class="step">2. المرور اليومي في مسرب التصميم = AADT × DDF × LDF = ${fmt(aadt)} × ${ddf} × ${ldf} = ${fmt(trafficDesignLane)} مركبة/يوم.</div>
+<div class="step">3. لكل فئة: ESAL<sub>i</sub> = AADT × 365 × GF × DDF × LDF × P<sub>i</sub> × VDF<sub>i</sub>.</div>
+<div class="step">4. W18 = مجموع ESAL للفئات = <b>${fmt(total)}</b>.</div>
+<div class="tablewrap"><table><tr><th>الفئة</th><th>النسبة</th><th>VDF</th><th>ESAL</th></tr>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.pct}%</td><td>${r.vdf}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table></div>`;
+};
+const zrTable=[[50,0],[60,-.253],[70,-.524],[75,-.674],[80,-.841],[85,-1.037],[90,-1.282],[91,-1.34],[92,-1.405],[93,-1.476],[94,-1.555],[95,-1.645],[96,-1.751],[97,-1.881],[98,-2.054],[99,-2.327],[99.9,-3.09]];
+function getZR(r){if(r<50||r>99.9)return NaN;for(let i=1;i<zrTable.length;i++){let [r1,z1]=zrTable[i-1],[r2,z2]=zrTable[i];if(r<=r2){let t=(r-r1)/(r2-r1);return z1+t*(z2-z1)}}return zrTable[zrTable.length-1][1]}
+function logW18(sn,zr,so,dp,mr){return zr*so+9.36*Math.log10(sn+1)-.20+Math.log10(dp/(4.2-1.5))/(.40+1094/Math.pow(sn+1,5.19))+2.32*Math.log10(mr)-8.07}
+function requiredSN(w,zr,so,dp,mr){let target=Math.log10(w),lo=.001,hi=30;for(let i=0;i<180;i++){let mid=(lo+hi)/2;if(logW18(mid,zr,so,dp,mr)<target)lo=mid;else hi=mid}return (lo+hi)/2}
+function ceilTo(x,inc){return Math.ceil((x-1e-10)/inc)*inc}
+$('copyW18').onclick=()=>{if(!trafficData){alert('احسب المرور أولاً.');return}$('w18').value=Math.round(trafficData.w18)};
+$('calcDesign').onclick=()=>{
+let w=val('w18'),rel=val('rel'),so=val('so'),dp=val('dpsi'),mrs=val('mrSubgrade'),mrb=val('mrBase'),mrss=val('mrSubbase');
+let a1=val('a1'),a2=val('a2'),a3=val('a3'),m2=val('m2'),m3=val('m3'),inc=val('increment');
+let mins=[val('minAsphalt'),val('minBase'),val('minSubbase')];
+if(w<=0||rel<50||rel>99.9||so<=0||dp<=0||dp>=2.7||mrs<=0||mrb<=0||mrss<=0||[a1,a2,a3,m2,m3,inc].some(x=>x<=0)||mins.some(x=>x<0)){
+$('designOutput').innerHTML='<div class="error">تحقق من جميع المدخلات. يجب أن تكون W18 وMR والمعاملات موجبة، وReliability بين 50 و99.9%، وΔPSI أقل من 2.7.</div>';return}
+let zr=getZR(rel);
+let sn1=requiredSN(w,zr,so,dp,mrb),sn2=requiredSN(w,zr,so,dp,mrss),sn3=requiredSN(w,zr,so,dp,mrs);
+let d1=ceilTo(Math.max(mins[0],sn1/a1),inc);
+let d2=ceilTo(Math.max(mins[1],(sn2-a1*d1)/(a2*m2)),inc);
+let d3=ceilTo(Math.max(mins[2],(sn3-a1*d1-a2*m2*d2)/(a3*m3)),inc);
+let prov1=a1*d1,prov2=prov1+a2*m2*d2,prov3=prov2+a3*m3*d3;
+designData={w,rel,zr,so,dp,mrs,mrss,mrb,a1,a2,a3,m2,m3,sn1,sn2,sn3,d1,d2,d3,prov1,prov2,prov3,inc,mins};
+$('designOutput').innerHTML=`<div class="grid"><div class="kpi"><label>Required SN1</label><div class="metric">${sn1.toFixed(3)}</div><small>عند سطح طبقة Base</small></div><div class="kpi"><label>Required SN2</label><div class="metric">${sn2.toFixed(3)}</div><small>عند سطح طبقة Subbase</small></div><div class="kpi"><label>Required SN3</label><div class="metric">${sn3.toFixed(3)}</div><small>عند سطح Subgrade</small></div></div>
+<h3>السماكات المقترحة</h3><div class="tablewrap"><table><tr><th>الطبقة</th><th>السماكة (inch)</th><th>السماكة (cm)</th><th>التحقق</th></tr>
+<tr><td>Asphalt</td><td>${d1.toFixed(2)}</td><td>${(d1*2.54).toFixed(2)}</td><td>${prov1>=sn1?'محقق':'راجع'}</td></tr>
+<tr><td>Base</td><td>${d2.toFixed(2)}</td><td>${(d2*2.54).toFixed(2)}</td><td>${prov2>=sn2?'محقق':'راجع'}</td></tr>
+<tr><td>Subbase</td><td>${d3.toFixed(2)}</td><td>${(d3*2.54).toFixed(2)}</td><td>${prov3>=sn3?'محقق':'راجع'}</td></tr></table></div>
+<h3>مقطع طبقات الرصف</h3><svg id="sectionSketch" viewBox="0 0 700 230" role="img" aria-label="Flexible pavement layers cross section">
+<rect x="65" y="18" width="570" height="40" fill="#303b4d"/><text x="350" y="43" text-anchor="middle" fill="white" font-size="16">Asphalt · ${d1}"</text>
+<rect x="65" y="60" width="570" height="48" fill="#d9a441"/><text x="350" y="89" text-anchor="middle" fill="#35270a" font-size="16">Base · ${d2}"</text>
+<rect x="65" y="110" width="570" height="52" fill="#e8d6a8"/><text x="350" y="141" text-anchor="middle" fill="#493c21" font-size="16">Subbase · ${d3}"</text>
+<rect x="65" y="164" width="570" height="42" fill="#a8b6c5"/><text x="350" y="190" text-anchor="middle" fill="#17243a" font-size="16">Subgrade</text></svg>
+<h3>شرح خطوات الحل</h3>
+<div class="step">1. حساب ZR من قيمة Reliability = ${rel}%، حيث ZR = ${zr.toFixed(3)}.</div>
+<div class="step">2. استخدام معادلة AASHTO 1993 لإيجاد SN1 باستخدام MR لطبقة Base = ${fmt(mrb)} psi، فكانت SN1 = ${sn1.toFixed(3)}.</div>
+<div class="step">3. إيجاد SN2 باستخدام MR لطبقة Subbase = ${fmt(mrss)} psi، فكانت SN2 = ${sn2.toFixed(3)}.</div>
+<div class="step">4. إيجاد SN3 باستخدام MR للتربة = ${fmt(mrs)} psi، فكانت SN3 = ${sn3.toFixed(3)}.</div>
+<div class="step">5. حساب السماكات بالتتابع: D1 = SN1/a1، ثم D2 = (SN2 − a1D1)/(a2m2)، ثم D3 = (SN3 − a1D1 − a2m2D2)/(a3m3)، مع تطبيق الحدود الدنيا والتقريب.</div>
+<div class="success">التحقق: Provided SN1 = ${prov1.toFixed(3)}، SN2 = ${prov2.toFixed(3)}، SN3 = ${prov3.toFixed(3)}. قارن كل قيمة مع Required SN المقابلة.</div>
+<div class="note">تنبيه: هذا توزيع طبقي أولي باستخدام قيم MR عند واجهات الطبقات. يجب مراجعة متطلبات التصميم الطبقي والحدود الدنيا/العليا ومواصفات التنفيذ للمشروع.</div>`;
+};
+$('calcCost').onclick=()=>{
+if(!designData){$('costOutput').innerHTML='<div class="error">احسب التصميم أولاً.</div>';return}
+let L=val('roadLength'),W=val('roadWidth'),prices=[val('costAsphalt'),val('costBase'),val('costSubbase')],ds=[designData.d1,designData.d2,designData.d3],names=['Asphalt','Base','Subbase'];
+if(L<=0||W<=0||prices.some(x=>x<0)){$('costOutput').innerHTML='<div class="error">أدخل أبعاداً موجبة وأسعاراً غير سالبة.</div>';return}
+let rows=ds.map((d,i)=>{let vol=L*W*d*.0254;return{name:names[i],d,vol,cost:vol*prices[i]}}),total=rows.reduce((s,r)=>s+r.cost,0);costData={L,W,rows,total};
+$('costOutput').innerHTML=`<table><tr><th>الطبقة</th><th>السماكة (inch)</th><th>الحجم (m³)</th><th>التكلفة</th></tr>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.d.toFixed(2)}</td><td>${r.vol.toFixed(2)}</td><td>${fmt(r.cost,2)}</td></tr>`).join('')}<tr><th colspan="3">الإجمالي</th><th>${fmt(total,2)}</th></tr></table>`;
+};
+$('extractSoil').onclick=async()=>{
+let file=$('soilFile').files[0];if(!file){$('soilOutput').innerHTML='<div class="error">اختر ملف PDF أو TXT أولاً.</div>';return}
+try{let txt='';if(file.name.toLowerCase().endsWith('.txt'))txt=await file.text();else if(file.name.toLowerCase().endsWith('.pdf')){if(!window.pdfjsLib){await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),content=await page.getTextContent();txt+=`\\n[Page ${p}] `+content.items.map(x=>x.str).join(' ')}}else throw Error('صيغة الملف غير مدعومة');
+let patterns={CBR:/\\bCBR\\b\\s*[:=]?\\s*([\\d.]+)\\s*%?/i,MR:/(?:\\bMR\\b|Resilient\\s+Modulus)\\s*[:=]?\\s*([\\d,.]+)/i,LL:/(?:\\bLL\\b|Liquid\\s+Limit)\\s*[:=]?\\s*([\\d.]+)/i,PL:/(?:\\bPL\\b|Plastic\\s+Limit)\\s*[:=]?\\s*([\\d.]+)/i,PI:/(?:\\bPI\\b|Plasticity\\s+Index)\\s*[:=]?\\s*([\\d.]+)/i};
+let found=[];for(let [k,re] of Object.entries(patterns)){let m=txt.match(re);if(m)found.push({k,v:m[1]})}
+if(!found.length){$('soilOutput').innerHTML='<div class="note">لم يتم العثور على قيم واضحة. قد يكون الملف مصوراً أو بتنسيق غير متوقع.</div>';return}
+$('soilOutput').innerHTML=`<table><tr><th>المؤشر</th><th>القيمة المحتملة</th><th>إجراء</th></tr>${found.map(x=>`<tr><td>${x.k}</td><td>${x.v}</td><td>راجعها يدوياً</td></tr>`).join('')}</table><div class="note">استخراج نصي أولي فقط. لا يمكن ضمان الوحدات أو ربط الرقم الصحيح بالاختبار أو الصفحة.</div>`;
+}catch(e){$('soilOutput').innerHTML=`<div class="error">تعذرت قراءة الملف: ${e.message}</div>`}
+};
+$('applySoilMR').onclick=()=>{let mr=val('soilMR');if(mr>0){$('mrSubgrade').value=mr;alert('تم نقل قيمة MR إلى خانة MR للتربة. راجع الوحدة والقيمة قبل الحساب.')}else alert('أدخل MR صالحاً أولاً.')};
+$('refreshReport').onclick=()=>{
+let out=`<h2>Flexible Pavement Design Report</h2><p>تاريخ التقرير: ${new Date().toLocaleDateString()}</p>`;
+if(trafficData){out+=`<h3>بيانات المرور ونتائج W18</h3><p>AADT=${fmt(trafficData.aadt)} veh/day; growth=${(trafficData.g*100).toFixed(2)}%; design period=${trafficData.years} years; DDF=${trafficData.ddf}; LDF=${trafficData.ldf}; GF=${trafficData.gf.toFixed(5)}.</p><p><b>W18 = ${fmt(trafficData.w18)}</b></p><table><tr><th>الفئة</th><th>النسبة</th><th>Axle configuration</th><th>VDF</th><th>ESAL</th></tr>${trafficData.rows.map(r=>`<tr><td>${r.name}</td><td>${r.pct}%</td><td>${r.axles}</td><td>${r.vdf}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table>`}else out+='<p>لم يتم حساب المرور.</p>';
+if(designData){let d=designData;out+=`<h3>مدخلات ونتائج التصميم</h3><p>Reliability=${d.rel}%; ZR=${d.zr.toFixed(3)}; So=${d.so}; ΔPSI=${d.dp}; MR base=${fmt(d.mrb)} psi; MR subbase=${fmt(d.mrss)} psi; MR subgrade=${fmt(d.mrs)} psi.</p><p>SN1=${d.sn1.toFixed(3)}, SN2=${d.sn2.toFixed(3)}, SN3=${d.sn3.toFixed(3)}.</p><table><tr><th>Layer</th><th>Thickness (in)</th><th>Thickness (cm)</th></tr><tr><td>Asphalt</td><td>${d.d1.toFixed(2)}</td><td>${(d.d1*2.54).toFixed(2)}</td></tr><tr><td>Base</td><td>${d.d2.toFixed(2)}</td><td>${(d.d2*2.54).toFixed(2)}</td></tr><tr><td>Subbase</td><td>${d.d3.toFixed(2)}</td><td>${(d.d3*2.54).toFixed(2)}</td></tr></table>`}else out+='<p>لم يتم حساب التصميم.</p>';
+if(costData){out+=`<h3>الكميات والتكلفة</h3><p>Road dimensions: ${costData.L} m × ${costData.W} m.</p><table><tr><th>Layer</th><th>Volume (m³)</th><th>Cost</th></tr>${costData.rows.map(r=>`<tr><td>${r.name}</td><td>${r.vol.toFixed(2)}</td><td>${fmt(r.cost,2)}</td></tr>`).join('')}<tr><th>Total</th><th></th><th>${fmt(costData.total,2)}</th></tr></table>`}
+out+='<p class="small muted">ملاحظة: تقرير تعليمي أولي. يجب مراجعة القيم والوحدات والمعاملات والنتائج من مهندس مختص قبل الاعتماد.</p>';$('reportContent').innerHTML=out;
+};
+$('refreshReport').click();
+</script>
+</body></html>
