@@ -136,7 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 
 <section id="soil" class="panel">
 <div class="card"><h2>رابعاً: إدخال بيانات تقرير التربة</h2>
-<p>يمكن إدخال القيم يدوياً أو محاولة استخراج نص من ملف PDF قابل للتحديد أو TXT.</p>
+<p>ارفعي تقرير التربة لاستخراج القيم المرشحة ومراجعتها قبل اعتمادها في التصميم. يدعم حالياً PDF النصّي وTXT؛ الملفات المصوّرة تحتاج OCR.</p>
 <div class="grid">
 <div><label>CBR (%)</label><input id="soilCBR" type="number" min="0" step=".1" placeholder="مثلاً 8"></div>
 <div><label>MR للتربة (psi)</label><input id="soilMR" type="number" min="0" step="1" placeholder="مثلاً 10000"></div>
@@ -144,10 +144,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div><label>Plastic Limit – PL (%)</label><input id="soilPL" type="number" min="0" step=".1"></div>
 <div><label>Plasticity Index – PI (%)</label><input id="soilPI" type="number" min="0" step=".1"></div>
 </div>
-<h3>استخراج أولي من ملف</h3><input type="file" id="soilFile" accept=".pdf,.txt">
-<div class="actions no-print"><button class="primary" id="extractSoil">اقرأ الملف وحاول استخراج القيم</button><button id="applySoilMR">استخدم MR في التصميم</button></div>
+<h3>تحليل تقرير التربة واستخراج النتائج</h3><input type="file" id="soilFile" accept=".pdf,.txt,.png,.jpg,.jpeg">
+<div class="actions no-print"><button class="primary" id="extractSoil">حلّل التقرير واستخرج القيم</button><button id="applySoilMR">استخدم MR في التصميم</button></div>
 <div id="soilOutput"></div>
-<div class="note">هذه النسخة لا تتضمن OCR للصفحات المصوّرة ولا تحليل AI. استخراج النص لا يضمن فهم الجداول أو الوحدات أو سياق النتائج؛ راجع القيم يدوياً قبل استخدامها. لا تُحوّل CBR إلى MR تلقائياً لأن العلاقة تعتمد على نوع التربة والمرجع.</div>
+<div class="note">يعرض المحلل القيم المرشحة ومقتطف النص الذي ظهرت فيه لمراجعتها. لا يعتمد القيم تلقائياً ولا يحوّل CBR إلى MR. قراءة PDF النصّي وTXT متاحة؛ أما OCR للصور والتحليل الدلالي بالذكاء الاصطناعي فغير مفعّلين في هذه النسخة ويتطلبان خدمة OCR/AI خلفية.</div>
 </div>
 </section>
 
@@ -242,11 +242,12 @@ $('costOutput').innerHTML=`<table><tr><th>الطبقة</th><th>السماكة (i
 };
 $('extractSoil').onclick=async()=>{
 let file=$('soilFile').files[0];if(!file){$('soilOutput').innerHTML='<div class="error">اختر ملف PDF أو TXT أولاً.</div>';return}
-try{let txt='';if(file.name.toLowerCase().endsWith('.txt'))txt=await file.text();else if(file.name.toLowerCase().endsWith('.pdf')){if(!window.pdfjsLib){await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),content=await page.getTextContent();txt+=`\\n[Page ${p}] `+content.items.map(x=>x.str).join(' ')}}else throw Error('صيغة الملف غير مدعومة');
-let patterns={CBR:/\\bCBR\\b\\s*[:=]?\\s*([\\d.]+)\\s*%?/i,MR:/(?:\\bMR\\b|Resilient\\s+Modulus)\\s*[:=]?\\s*([\\d,.]+)/i,LL:/(?:\\bLL\\b|Liquid\\s+Limit)\\s*[:=]?\\s*([\\d.]+)/i,PL:/(?:\\bPL\\b|Plastic\\s+Limit)\\s*[:=]?\\s*([\\d.]+)/i,PI:/(?:\\bPI\\b|Plasticity\\s+Index)\\s*[:=]?\\s*([\\d.]+)/i};
-let found=[];for(let [k,re] of Object.entries(patterns)){let m=txt.match(re);if(m)found.push({k,v:m[1]})}
-if(!found.length){$('soilOutput').innerHTML='<div class="note">لم يتم العثور على قيم واضحة. قد يكون الملف مصوراً أو بتنسيق غير متوقع.</div>';return}
-$('soilOutput').innerHTML=`<table><tr><th>المؤشر</th><th>القيمة المحتملة</th><th>إجراء</th></tr>${found.map(x=>`<tr><td>${x.k}</td><td>${x.v}</td><td>راجعها يدوياً</td></tr>`).join('')}</table><div class="note">استخراج نصي أولي فقط. لا يمكن ضمان الوحدات أو ربط الرقم الصحيح بالاختبار أو الصفحة.</div>`;
+try{let txt='';if(file.name.toLowerCase().endsWith('.txt'))txt=await file.text();else if(file.name.toLowerCase().endsWith('.pdf')){if(!window.pdfjsLib){await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),content=await page.getTextContent();txt+=`\n[Page ${p}] `+content.items.map(x=>x.str).join(' ')}}else throw Error('حالياً يقبل المحلل PDF أو TXT فقط؛ ملفات الصور تحتاج OCR غير مفعّل.');
+let definitions=[['CBR',/(?:\bCBR\b|California\s+Bearing\s+Ratio)[^\d%]{0,24}([\d]+(?:\.\d+)?)/i,'%'],['MR',/(?:\bMR\b|Resilient\s+Modulus)[^\d]{0,24}([\d,]+(?:\.\d+)?)/i,'راجع الوحدة'],['LL',/(?:\bLL\b|Liquid\s+Limit)[^\d]{0,24}([\d]+(?:\.\d+)?)/i,'%'],['PL',/(?:\bPL\b|Plastic\s+Limit)[^\d]{0,24}([\d]+(?:\.\d+)?)/i,'%'],['PI',/(?:\bPI\b|Plasticity\s+Index)[^\d]{0,24}([\d]+(?:\.\d+)?)/i,'%']];
+let found=[];for(let [k,re,unit] of definitions){let m=re.exec(txt);if(m){let pos=m.index, snippet=txt.slice(Math.max(0,pos-55),Math.min(txt.length,pos+110)).replace(/\s+/g,' ');let pg=(txt.slice(0,pos).match(/\[Page (\d+)\]/g)||[]).pop()||'TXT';found.push({k,v:m[1].replace(/,/g,''),unit,pg,snippet})}}
+if(!found.length){$('soilOutput').innerHTML='<div class="note">لم أعثر على قيم واضحة. قد يكون التقرير مصوّراً أو أن أسماء الاختبارات/تنسيقها مختلف. لا توجد قيم مفترضة.</div>';return}
+let ids={CBR:'soilCBR',MR:'soilMR',LL:'soilLL',PL:'soilPL',PI:'soilPI'};
+$('soilOutput').innerHTML=`<p><b>نتائج مرشحة – راجعي كل قيمة قبل اعتمادها:</b></p><table><tr><th>المؤشر</th><th>القيمة</th><th>الوحدة</th><th>المصدر</th><th>مقتطف</th><th>اعتماد</th></tr>${found.map((x,i)=>`<tr><td>${x.k}</td><td>${x.v}</td><td>${x.unit}</td><td>${x.pg}</td><td>${x.snippet}</td><td><button type="button" onclick="document.getElementById('${ids[x.k]}').value='${x.v}'">اعتماد القيمة</button></td></tr>`).join('')}</table><div class="note">الاستخراج آلي أولي بالكلمات المفتاحية وليس تفسيراً هندسياً مؤكداً. تأكدي من نوع الاختبار والوحدة والعينة قبل الاعتماد.</div>`;
 }catch(e){$('soilOutput').innerHTML=`<div class="error">تعذرت قراءة الملف: ${e.message}</div>`}
 };
 $('applySoilMR').onclick=()=>{let mr=val('soilMR');if(mr>0){$('mrSubgrade').value=mr;alert('تم نقل قيمة MR إلى خانة MR للتربة. راجع الوحدة والقيمة قبل الحساب.')}else alert('أدخل MR صالحاً أولاً.')};
