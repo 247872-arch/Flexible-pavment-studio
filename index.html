@@ -2,9 +2,27 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flexible Pavement Studio | Engineering Edition</title>
+<title>Flexible Pavement Studio | v5.3</title>
 <style>
-:root{--bg:#f3f6fb;--paper:#fff;--ink:#17243a;--muted:#66758b;--line:#dbe3ed;--blue:#175cd3;--blue2:#eaf1ff;--green:#087443;--amber:#8a4b08;--red:#b42318}
+:root{--bg:#f4f2ed;--paper:#fffefa;--ink:#172536;--muted:#647184;--line:#dedbd2;--blue:#19324f;--blue2:#e9eef3;--green:#087443;--amber:#a66a12;--red:#b42318}
+body{background:linear-gradient(180deg,#f3f1eb 0,#f7f6f2 260px);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#14283f,#234767 68%,#9d793c);padding:30px max(18px,calc((100% - 1180px)/2));position:relative;overflow:hidden}
+header h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.6px}header p{color:#e5e9ed}
+main{max-width:1180px;margin:25px auto;padding:0 16px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:8px;background:#e9e6de;border:1px solid #ddd8ce;border-radius:16px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 20px #1b2b3a12}
+button{border-radius:11px;background:#e9edf0;color:#23384d;transition:.18s ease}button:hover{transform:translateY(-1px)}
+button.primary,.tab.active{background:var(--blue);color:#fff;box-shadow:0 4px 10px #19324f25}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,24px);margin-bottom:17px;box-shadow:0 7px 24px #1725360b}
+h2{font-size:clamp(18px,2.5vw,22px);padding-bottom:10px;border-bottom:1px solid #e9e5dc}h3{color:#29445d}
+.grid{gap:14px}label{color:#33485d}
+input,select,textarea{border-color:#d4d8dc;border-radius:10px;padding:11px;background:#fff}
+input:focus,select:focus{outline:3px solid #d8e2eb;border-color:#294b68}
+.kpi{background:linear-gradient(145deg,#f7f6f1,#fff);border:1px solid #e4e0d7;border-radius:14px;padding:16px}
+.metric{color:#193b59}.step{border-right:3px solid #b28a3d;background:#f8f6f0}
+.tablewrap{border:1px solid #e1ded6;border-radius:12px}th{background:#edf0f1;color:#23384d}
+.note{background:#faf4e7;border-color:#ead8b2;color:#74531d}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));position:static}.tab{padding:11px 8px;font-size:13px}header{padding-top:24px;padding-bottom:24px}.card{border-radius:15px}}
+
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 header{background:linear-gradient(125deg,#102a56,#1763d6);color:#fff;padding:25px max(18px,calc((100% - 1180px)/2))}
 header h1{margin:0;font-size:26px}header p{margin:5px 0 0;color:#dbeafe}
@@ -34,48 +52,128 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 @media print{header,.tabs,.no-print,button{display:none!important}body{background:white}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}main{max-width:none;margin:0}}
 
-/* Engineering edition visual refresh */
-:root{--bg:#eef2f6;--paper:#ffffff;--ink:#172b3a;--muted:#667987;--line:#d8e1e8;--blue:#087e83;--blue2:#e5f4f3;--green:#16765b;--amber:#9a641c;--red:#b43b36;--navy:#102b3a;--teal:#16a0a0}
-body{background:radial-gradient(ellipse at 12% 0%,#e0efee 0,transparent 32%),linear-gradient(180deg,#f3f6f8 0%,#edf2f5 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:.05px}
-header{position:relative;overflow:hidden;background:linear-gradient(115deg,#102b3a 0%,#164653 58%,#087e83 100%);padding:27px max(18px,calc((100% - 1220px)/2) 30px);box-shadow:0 10px 30px #102b3a24}
-header:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff20;border-radius:50%;left:-95px;top:-220px;box-shadow:0 0 0 34px #ffffff08,0 0 0 72px #ffffff06}
-.brandline{display:flex;align-items:center;gap:16px;position:relative;z-index:1}.brandmark{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#e7ffff,#8bd4cf);color:#123c45;font-weight:950;font-size:21px;box-shadow:0 8px 22px #061b242e;direction:ltr}
-header h1{margin:0;font-size:clamp(23px,3vw,31px);font-weight:850;letter-spacing:.2px}header p{margin:4px 0 0;color:#d2e8e8;font-size:14px}.eyebrow{font-size:10px;letter-spacing:2px;color:#8ed8d2;font-weight:800;margin-bottom:2px;direction:ltr;text-align:right}
-.header-meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0 74px;position:relative;z-index:1}.header-meta span{border:1px solid #ffffff35;background:#ffffff10;color:#e3f4f3;padding:5px 10px;border-radius:999px;font-size:10px;letter-spacing:.8px;font-weight:800;direction:ltr}
-main{max-width:1220px;margin:26px auto;padding:0 20px}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 20px;padding:8px;background:#e3eaee;border:1px solid #d5e0e5;border-radius:16px;box-shadow:inset 0 1px 2px #173a4b08}
-button{border:1px solid #d9e3e8;border-radius:11px;padding:10px 14px;background:#f4f7f8;color:#385260;font-size:13px;font-weight:750;transition:transform .16s,background .16s,border-color .16s,box-shadow .16s}
-button:hover{transform:translateY(-1px);border-color:#8bbfbd;box-shadow:0 5px 14px #16465312}
-button.primary,.tab.active{background:linear-gradient(135deg,#087e83,#12636e);border-color:#087e83;color:#fff;box-shadow:0 5px 14px #087e8328}
-.panel.active{animation:panelIn .24s ease-out}@keyframes panelIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
-.card{border:1px solid #dce5e9;border-radius:18px;padding:22px;margin-bottom:17px;box-shadow:0 7px 24px #193d4b0b;background:linear-gradient(180deg,#fff,#fdffff)}
-h2{font-size:19px;font-weight:850;color:#173847;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #e7edef;display:flex;align-items:center;gap:10px}
-h2:before{content:"";width:5px;height:23px;border-radius:5px;background:linear-gradient(180deg,#16a0a0,#1b6571);display:inline-block}
-h3{font-size:15px;color:#24515d;font-weight:800;margin:22px 0 10px}
-.grid{gap:14px}
-label{font-size:12px;color:#405967;font-weight:800;margin-bottom:6px}
-input,select,textarea{border:1px solid #cbd9df;border-radius:10px;padding:10px 12px;background:#fbfdfd;transition:border-color .15s,box-shadow .15s;font-size:14px}
-input:hover,select:hover,textarea:hover{border-color:#9ab9bd}
-input:focus,select:focus,textarea:focus{outline:0;border-color:#07868a;box-shadow:0 0 0 3px #07868a1b;background:white}
-.hint,.muted{color:#70828c}.hint{line-height:1.8}
-.note,.success,.error{border-radius:12px;padding:13px 15px;margin:14px 0;font-size:13px}
-.note{background:#fff8eb;border:1px solid #f0dfbd;color:#77521b}.success{background:#eaf7f2;border:1px solid #c1e6d7;color:#17634d}.error{background:#fff0ef;border:1px solid #f3cfcc;color:#963d37}
-.kpi{background:linear-gradient(145deg,#f7fbfb,#edf6f6);border:1px solid #d5e7e6;border-radius:15px;padding:16px;min-height:92px}
-.kpi label{color:#617983;font-size:11px;letter-spacing:.2px}.metric{font-size:clamp(22px,3vw,29px);font-weight:900;color:#087e83;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums}
-.step{border-right:4px solid #159496;background:#f1f8f8;border-radius:10px;padding:12px 14px;margin:9px 0;color:#294b55;font-size:13px}
-.tablewrap{border:1px solid #dce6e9;border-radius:12px;overflow:auto;margin:10px 0}
-table{font-size:12px;min-width:560px}th{background:#eaf2f3;color:#294b56;font-weight:850;white-space:nowrap}td,th{border-bottom:1px solid #e2eaed;padding:10px 9px}tbody tr:nth-child(even){background:#f9fbfb}td input{min-width:86px}
-.actions{gap:10px;margin-top:17px}.actions button{min-width:130px}
-#sectionSketch{filter:drop-shadow(0 8px 12px #173a4b14)}
-footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:22px;color:#6b7d86}
-@media(max-width:850px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.header-meta{margin-right:0}}
-@media(max-width:560px){header{padding:21px 17px}.brandmark{width:48px;height:48px;border-radius:14px}.eyebrow{font-size:8px;letter-spacing:1.2px}header p{font-size:12px}.header-meta{margin:14px 0 0;gap:6px}.header-meta span{font-size:9px}main{padding:0 12px;margin:16px auto}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}.tab{padding:10px 7px;font-size:12px}.card{padding:16px;border-radius:15px}h2{font-size:17px}.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.actions button{flex:1 1 100%}.metric{font-size:22px}}
-@media print{body{background:white}header{background:#164653!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.card{border:1px solid #bbb}}
+/* PREMIUM 3D ENGINEERING THEME */
+:root{
+  --bg:#e9eef3;--paper:#ffffff;--ink:#17283a;--muted:#667789;
+  --line:#d5dee7;--blue:#123451;--blue2:#e4edf4;
+  --green:#087b70;--amber:#bd9147;--red:#b42318;
+  --gold:#e3bd72;--teal:#1b8d91;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 0%,#d9e7ef 0,transparent 34%),
+    radial-gradient(ellipse at 95% 12%,#e7dfcf 0,transparent 30%),
+    linear-gradient(145deg,#edf2f6 0%,#e4eaf0 48%,#f5f3ee 100%);
+  color:var(--ink);
+}
+header{
+  background:
+    radial-gradient(circle at 82% 10%,#ffffff22 0 2px,transparent 3px 100%),
+    linear-gradient(118deg,#0c2033 0%,#123c58 48%,#17666c 100%);
+  color:#fff;
+  padding:32px max(18px,calc((100% - 1180px)/2));
+  box-shadow:0 12px 30px #0b263d38,inset 0 1px #ffffff24;
+  border-bottom:3px solid #c39a55;
+}
+header h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.7px;text-shadow:0 2px 12px #0005}
+header p{color:#d9e8ed!important}
+main{margin:28px auto 48px}
+.tabs{
+  display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px;
+  padding:10px;background:linear-gradient(145deg,#f8fbfd,#dce5ec);
+  border:1px solid #fff;border-radius:18px;
+  box-shadow:0 9px 22px #18364d1b,inset 0 2px 4px #fff;
+}
+button{
+  border:1px solid #d2dce4;border-radius:12px;padding:11px 17px;
+  background:linear-gradient(145deg,#ffffff,#e5ebf0);
+  color:#203b51;font-weight:750;
+  box-shadow:0 4px 8px #1b35491c,inset 0 1px #fff;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 15px #17344d25,inset 0 1px #fff;
+  filter:saturate(1.08);
+}
+button:active{transform:translateY(1px);box-shadow:0 2px 4px #17344d22}
+button.primary,.tab.active{
+  color:#fff;border:1px solid #2a6175;
+  background:linear-gradient(135deg,#102c45 0%,#15536a 58%,#187b7b 100%);
+  box-shadow:0 6px 14px #0d354b40,inset 0 1px #ffffff38,inset 0 -3px 6px #071c2c55;
+}
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#ffffff 0%,#fbfdff 58%,#f0f5f8 100%);
+  border:1px solid #fff;border-radius:20px;
+  padding:clamp(17px,2.6vw,26px);margin-bottom:19px;
+  box-shadow:0 12px 28px #18354b15,0 3px 7px #18354b0b,inset 0 1px 0 #fff;
+}
+.card:before{
+  content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,#1b8586,#c6a05f 55%,#1c4963);
+  opacity:.9;
+}
+.card h2{
+  color:#15364e;font-size:clamp(19px,2.5vw,23px);
+  border-bottom:1px solid #e1e8ed;padding-bottom:12px;
+}
+h3{color:#17616b}
+.kpi{
+  background:linear-gradient(145deg,#ffffff 0%,#edf4f7 100%);
+  border:1px solid #dce6ec;border-radius:15px;padding:15px;
+  box-shadow:0 6px 13px #18364d12,inset 0 1px 0 #fff;
+}
+.metric{color:#087b70;text-shadow:0 1px 0 #fff}
+input,select,textarea{
+  border:1px solid #cbd8e1!important;border-radius:11px!important;
+  background:linear-gradient(180deg,#fff,#f7fafc)!important;
+  box-shadow:inset 0 2px 4px #18364d0a,0 1px 0 #fff;
+  color:#17283a;
+}
+input:focus,select:focus,textarea:focus{
+  outline:3px solid #1b858626!important;border-color:#21818a!important;
+  box-shadow:0 0 0 1px #21818a,inset 0 2px 4px #18364d0a;
+}
+.step{
+  border-right:4px solid #c19a59;border-radius:10px;
+  background:linear-gradient(110deg,#f8f5ed,#f0f5f7);
+  box-shadow:0 3px 8px #18364d0b;
+}
+.tablewrap{
+  border:1px solid #dce5eb;border-radius:14px;overflow:auto;
+  box-shadow:0 5px 12px #18364d0c;
+}
+th{
+  background:linear-gradient(180deg,#eaf1f5,#dce7ed);
+  color:#173b53;border-bottom:1px solid #cad8e1;
+}
+td{background:#ffffffd9}
+tr:nth-child(even) td{background:#f6f9fb}
+.note{
+  background:linear-gradient(120deg,#fff9ec,#f7f0df);
+  border:1px solid #ead7ad;color:#75551e;border-radius:12px;
+  box-shadow:0 4px 10px #9a783018;
+}
+.success{
+  box-shadow:0 4px 12px #08744312;border-radius:12px;
+}
+.error{border-radius:12px;box-shadow:0 4px 12px #b4231812}
+.panel.active{animation:panelIn .28s ease-out}
+@keyframes panelIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+footer{color:#718293}
+@media(max-width:760px){
+  header{padding-top:25px;padding-bottom:25px}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:static}
+  .tab{padding:11px 8px;font-size:13px}
+  .card{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
 <body>
-<header><div class="brandline"><div class="brandmark">FP</div><div><div class="eyebrow">PAVEMENT ENGINEERING WORKSPACE</div><h1>Flexible Pavement Studio</h1><p>منصة هندسية لحساب المرور وتصميم الرصف المرن وإعداد تقارير التصميم</p></div></div><div class="header-meta"><span> AASHTO 1993 </span><span> ESAL ANALYSIS </span><span> SOIL DATA </span></div></header>
+<header><h1>Flexible Pavement Studio <span style="color:#e1bd6d">| ENGINEERING</span></h1><p>منصة هندسية لحساب ESAL وتصميم الرصف المرن وفق AASHTO 1993</p></header>
 <main>
 <div class="tabs no-print">
 <button class="tab active" data-tab="start">ابدأ</button>
@@ -88,7 +186,7 @@ footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:2
 
 <section id="start" class="panel active">
 <div class="card">
-<h2>مرحباً بك في Flexible Pavement Studio</h2>
+<h2>مرحباً بك في Flexible Pavement Studio</h2><p class="small muted">PAVEMENT ENGINEERING WORKSPACE · AASHTO 1993</p>
 <p>يساعدك التطبيق على الانتقال من بيانات المرور والتربة إلى حساب الرقم الإنشائي والسماكات المقترحة لطبقات الرصف المرن.</p>
 <div class="grid">
 <div class="kpi"><b>1. بيانات المرور</b><p class="small muted">أدخل AADT والنمو والتوزيع المروري ومعاملات ESAL للمركبات.</p></div>
@@ -96,6 +194,7 @@ footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:2
 <div class="kpi"><b>3. النتائج</b><p class="small muted">احسب SN المطلوب والسماكات، ثم راجع التحقق والتقرير.</p></div>
 </div>
 <div class="note"><b>قبل البدء:</b> لا توجد قيمة واحدة صحيحة لمعاملات LEF أو معاملات الطبقات أو حدود السماكات لجميع المشاريع. أدخل القيم المناسبة لمشروعك ومواصفاته، وتأكد من الوحدات.</div>
+<div class="actions no-print"><button id="saveProject">حفظ المشروع</button><button id="openProject">فتح مشروع محفوظ</button><input type="file" id="projectFile" accept=".json" hidden></div>
 <h3>مصطلحات أساسية</h3>
 <table><tr><th>المصطلح</th><th>المعنى</th></tr>
 <tr><td>AADT</td><td>متوسط عدد المركبات اليومي السنوي</td></tr>
@@ -109,7 +208,7 @@ footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:2
 <section id="traffic" class="panel">
 <div class="card">
 <h2>أولاً: حساب أحمال المرور المكافئة W18</h2>
-<p class="hint">اختَر طريقة الحل المطابقة للمرجع: LEF لكل محور (Example 5-1) أو Truck Factor لكل مركبة (Example 5-2). لا تخلط بين الطريقتين.</p><div class="grid"><div><label>طريقة حساب ESAL</label><select id="esalMethod"><option value="lef">LEF لكل محور – Example 5-1</option><option value="tf">Truck Factor لكل مركبة – Example 5-2</option></select></div></div>
+<p class="hint">أدخل بيانات المرور. يُستخدم معامل VDF كعدد ESAL المكافئ لكل مركبة من الفئة المحددة، لذلك لا تضربه بعدد المحاور مرة أخرى. اكتب تكوين المحاور للتوثيق فقط.</p>
 <div class="grid">
 <div><label>AADT (مركبة/يوم، الاتجاهان)</label><input id="aadt" type="number" min="0" value="12000"></div>
 <div><label>معدل النمو السنوي (%)</label><input id="growth" type="number" step=".1" value="4"></div>
@@ -118,11 +217,21 @@ footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:2
 <div><label>LDF – معامل توزيع المسرب</label><input id="ldf" type="number" min="0" max="1" step=".01" value=".9"></div>
 <div><label>Growth Factor (اختياري)</label><input id="gfManual" type="number" min="0" step=".0001" placeholder="اتركه فارغاً ليُحسب تلقائياً"></div>
 </div>
+<h3>طريقة حساب ESAL حسب أمثلة الدكتور</h3>
+<div class="grid"><div><label>طريقة الحساب</label><select id="trafficMethod"><option value="lef">الطريقة الأولى: أحمال المحاور و LEF (مثال 5-1)</option><option value="vdf">الطريقة الثانية: Truck Factor / VDF (مثال 5-2)</option></select></div>
+<div class="kpi"><b id="methodFormula">ESAL = fd × GF × AADT × 365 × P × N × LEF</b><p class="small muted" id="methodHint">أدخل معامل LEF لكل محور وعدد المحاور للمركبة.</p></div></div>
 <h3>فئات المركبات</h3>
-<div class="tablewrap"><table id="trafficTable"><thead><tr><th>الفئة</th><th>نسبة المركبات %</th><th>تكوين المحاور</th><th>LEF / Truck Factor</th><th>ESAL للفئة</th><th class="no-print">حذف</th></tr></thead><tbody></tbody></table></div>
-<div class="actions no-print"><button id="addVehicle">إضافة فئة</button><button id="resetTraffic">استعادة بيانات المثال التوضيحي</button><button class="primary" id="calcTraffic">احسب W18</button></div>
+<div class="tablewrap"><table id="trafficTable"><thead><tr><th>الفئة</th><th>نسبة المركبات %</th><th>تكوين المحاور (وصف)</th><th>عدد المحاور N</th><th id="factorHead">LEF (ESAL/axle)</th><th>ESAL للفئة</th><th class="no-print">حذف</th></tr></thead><tbody></tbody></table></div>
+<div class="actions no-print"><button id="addVehicle">إضافة فئة</button><button id="resetTraffic">استعادة بيانات المثال التوضيحي</button><button id="loadEx51">تحميل مثال الدكتور 5-1</button><button id="loadEx52">تحميل مثال الدكتور 5-2</button><button class="primary" id="calcTraffic">احسب W18</button></div>
 <div id="trafficOutput"></div>
-<div class="note">تنبيه: قيم VDF الافتراضية داخل المثال توضيحية فقط وليست معاملات معتمدة. استبدلها بقيم مشروعك. مجموع نسب الفئات يجب أن يساوي 100% تقريباً.</div>
+<h3>حاسبة LEF (معادلة AASHTO 1993)</h3><div class="grid" id="lefBox">
+<div><label>حمل مجموعة المحاور (kip)</label><input id="lefLoad" type="number" min="1" step="any" value="18"></div>
+<div><label>نوع المحور</label><select id="lefType"><option value="1">Single</option><option value="2">Tandem</option><option value="3">Tridem</option></select></div>
+<div><label>SN المفترض</label><input id="lefSN" type="number" min="1" step=".1" value="5"></div>
+<div><label>pt – خدمة نهائية</label><input id="lefPt" type="number" min="1.5" max="3.5" step=".1" value="2.5"></div>
+<div class="kpi"><label>LEF</label><div class="metric" id="lefOut"></div></div></div>
+<p class="hint">مجموعة Tandem أو Tridem تُحسب كوحدة واحدة (N = 1 لها). 1 kip = 1000 lb ≈ 4.45 kN.</p>
+<div class="note">تنبيه هندسي: أدخل LEF أو Truck Factor من جداول الدكتور/المواصفة المعتمدة. لا تخلط بين LEF لكل محور وTruck Factor لكل مركبة. مجموع نسب الفئات يجب أن يساوي 100% تقريباً.</div>
 </div>
 </section>
 
@@ -153,6 +262,7 @@ footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:2
 <div><label>Base minimum (inch)</label><input id="minBase" type="number" min="0" value="6"></div>
 <div><label>Subbase minimum (inch)</label><input id="minSubbase" type="number" min="0" value="6"></div>
 </div>
+<label style="margin-top:10px"><input type="checkbox" id="aashtoMin" checked style="width:auto"> طبّق الحد الأدنى حسب جدول AASHTO 1993 للإسفلت والـ Base (يؤخذ الأكبر بين الجدول وقيمتك)</label>
 <div class="actions no-print"><button id="copyW18">جلب W18 من حساب المرور</button><button class="primary" id="calcDesign">احسب التصميم</button></div>
 <div id="designOutput"></div>
 </div>
@@ -184,7 +294,7 @@ footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:2
 <div><label>Plasticity Index – PI (%)</label><input id="soilPI" type="number" min="0" step=".1"></div>
 </div>
 <h3>تحليل تقرير التربة واستخراج النتائج</h3><input type="file" id="soilFile" accept=".pdf,.txt,.png,.jpg,.jpeg">
-<div class="actions no-print"><button class="primary" id="extractSoil">حلّل التقرير واستخرج القيم</button><button id="applySoilMR">استخدم MR في التصميم</button></div>
+<div class="actions no-print"><button class="primary" id="extractSoil">حلّل التقرير واستخرج القيم</button><button id="applySoilMR">استخدم MR في التصميم</button><button id="cbrToMr">قدّر MR من CBR</button></div>
 <div id="soilOutput"></div>
 <div class="note">يعرض المحلل القيم المرشحة ومقتطف النص الذي ظهرت فيه لمراجعتها. لا يعتمد القيم تلقائياً ولا يحوّل CBR إلى MR. قراءة PDF النصّي وTXT متاحة؛ أما OCR للصور والتحليل الدلالي بالذكاء الاصطناعي فغير مفعّلين في هذه النسخة ويتطلبان خدمة OCR/AI خلفية.</div>
 </div>
@@ -198,23 +308,26 @@ footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:2
 </section>
 <div class="note"><b>حدود الاستخدام:</b> النتائج تعليمية ومبدئية. يجب مراجعة المدخلات، معاملات المواد، متطلبات المواصفات المحلية، قيود السماكات، والتحقق من الحسابات قبل أي اعتماد هندسي أو تنفيذ. لا يحل التطبيق محل مراجعة مهندس مختص.</div>
 </main>
-<footer>Flexible Pavement Studio · Engineering Edition · يعمل على المتصفح</footer>
+<footer>Flexible Pavement Studio v5.3 · واجهة هندسية · يعمل على المتصفح</footer>
 <script>
 const $=id=>document.getElementById(id), val=id=>Number($(id).value);
 let trafficData=null, designData=null, costData=null;
 const defaults=[
-{name:'Passenger cars',pct:50,axles:'2 axles',vdf:0.00002},
-{name:'2-axle trucks',pct:33,axles:'2 axles',vdf:0.01043},
-{name:'3-axle trucks',pct:17,axles:'3 axles',vdf:0.0877}
+{name:'Passenger cars',pct:50,axles:'2 axles',n:2,vdf:0.00002},
+{name:'2-axle trucks',pct:33,axles:'2 axles',n:2,vdf:0.01043},
+{name:'3-axle trucks',pct:17,axles:'3 axles',n:3,vdf:0.0877}
 ];
 let vehicles=defaults.map(x=>({...x}));
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
-function renderVehicles(){let tb=$('trafficTable').querySelector('tbody');tb.innerHTML='';vehicles.forEach((v,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td><input data-i="${i}" data-k="name" value="${v.name.replace(/"/g,'&quot;')}"></td><td><input type="number" min="0" max="100" step=".1" data-i="${i}" data-k="pct" value="${v.pct}"></td><td><input data-i="${i}" data-k="axles" value="${v.axles.replace(/"/g,'&quot;')}"></td><td><input type="number" min="0" step="any" data-i="${i}" data-k="vdf" value="${v.vdf}"></td><td id="vehicleEsal${i}">—</td><td class="no-print"><button data-remove="${i}">حذف</button></td>`;tb.appendChild(tr)});
+function renderVehicles(){let tb=$('trafficTable').querySelector('tbody');tb.innerHTML='';vehicles.forEach((v,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td><input data-i="${i}" data-k="name" value="${v.name.replace(/"/g,'&quot;')}"></td><td><input type="number" min="0" max="100" step=".1" data-i="${i}" data-k="pct" value="${v.pct}"></td><td><input data-i="${i}" data-k="axles" value="${v.axles.replace(/"/g,'&quot;')}"></td><td><input type="number" min="1" step="1" data-i="${i}" data-k="n" value="${v.n}"></td><td><input type="number" min="0" step="any" data-i="${i}" data-k="vdf" value="${v.vdf}"></td><td id="vehicleEsal${i}">—</td><td class="no-print"><button data-remove="${i}">حذف</button></td>`;tb.appendChild(tr)});
 tb.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{let i=+inp.dataset.i,k=inp.dataset.k;vehicles[i][k]=k==='name'||k==='axles'?inp.value:Number(inp.value)}));
 tb.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{vehicles.splice(+b.dataset.remove,1);renderVehicles()}))}
 renderVehicles();
-$('addVehicle').onclick=()=>{vehicles.push({name:'فئة جديدة',pct:0,axles:'',vdf:0});renderVehicles()};
-$('resetTraffic').onclick=()=>{vehicles=defaults.map(x=>({...x}));renderVehicles()};
+$('addVehicle').onclick=()=>{vehicles.push({name:'فئة جديدة',pct:0,axles:'',n:2,vdf:0});renderVehicles()};
+$('resetTraffic').onclick=()=>{for(const id of ['aadt','growth','years','ddf','ldf','gfManual']){$(id).value=$(id).defaultValue}$('trafficMethod').value='lef';updateTrafficMethod();vehicles=defaults.map(x=>({...x}));renderVehicles()};
+$('loadEx51').onclick=()=>{$('trafficMethod').value='lef';updateTrafficMethod();$('aadt').value=12000;$('growth').value=4;$('years').value=20;$('ddf').value=.5;$('ldf').value=.9;$('gfManual').value='29.78';vehicles=[{name:'Passenger cars',pct:50,axles:'2 axles',n:2,vdf:0.00002},{name:'2-axle single-unit trucks',pct:33,axles:'2 axles',n:2,vdf:0.01043},{name:'3-axle single-unit trucks',pct:17,axles:'3 axles',n:3,vdf:0.0877}];renderVehicles();};
+$('loadEx52').onclick=()=>{$('trafficMethod').value='vdf';updateTrafficMethod();$('aadt').value=3000;$('growth').value=5;$('years').value=20;$('ddf').value=.5;$('ldf').value=1;$('gfManual').value='33.06';vehicles=[{name:'Passenger cars',pct:66,axles:'2 axles',n:2,vdf:0},{name:'2-axle, 4-tire single-unit trucks',pct:18,axles:'2 axles',n:2,vdf:0.017},{name:'2-axle, 6-tire single-unit trucks',pct:8,axles:'2 axles',n:2,vdf:0.41},{name:'3-axle or more single-unit trucks',pct:4,axles:'3 axles',n:3,vdf:1.26},{name:'Tractor-semitrailers, 4 axles or less',pct:4,axles:'4 axles',n:4,vdf:0.37}];renderVehicles();};
+function updateTrafficMethod(){let mode=$('trafficMethod').value;$('factorHead').textContent=mode==='lef'?'LEF (ESAL/axle)':'Truck Factor (ESAL/vehicle)';$('methodFormula').innerHTML=mode==='lef'?'ESAL = f<sub>d</sub> × GF × AADT × 365 × P × N × LEF':'ESAL = AADT × 365 × P × f<sub>d</sub> × GF × Truck Factor';$('methodHint').textContent=mode==='lef'?'مثال 5-1: معامل LEF لكل محور؛ يضرب بعدد المحاور N.':'مثال 5-2: Truck Factor للمركبة كاملة؛ لا تضربه بعدد المحاور مرة ثانية.';$('calcTraffic').textContent=mode==='lef'?'احسب W18 – طريقة LEF':'احسب W18 – طريقة Truck Factor';} $('trafficMethod').addEventListener('change',updateTrafficMethod); updateTrafficMethod();
 function gfCalc(rate,years){if(years<=0)return 0;if(Math.abs(rate)<1e-12)return years;return (Math.pow(1+rate,years)-1)/rate}
 function fmt(n,d=0){return Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})}
 $('calcTraffic').onclick=()=>{
@@ -222,24 +335,22 @@ let aadt=val('aadt'),g=val('growth')/100,years=val('years'),ddf=val('ddf'),ldf=v
 if(aadt<=0||years<=0||g<=-1||ddf<0||ddf>1||ldf<0||ldf>1){$('trafficOutput').innerHTML='<div class="error">تحقق من AADT وفترة التصميم ومعدل النمو وDDF وLDF.</div>';return}
 let pctSum=vehicles.reduce((s,v)=>s+Number(v.pct||0),0);
 if(Math.abs(pctSum-100)>0.5){$('trafficOutput').innerHTML=`<div class="error">مجموع نسب فئات المركبات = ${pctSum.toFixed(1)}%. يجب أن يكون قريباً من 100%.</div>`;return}
-if(vehicles.some(v=>v.pct<0||v.vdf<0)){ $('trafficOutput').innerHTML='<div class="error">النسب ومعاملات VDF يجب ألا تكون سالبة.</div>';return}
+if(vehicles.some(v=>v.pct<0||v.vdf<0||($('trafficMethod').value==='lef'&&!(v.n>=1&&Number.isInteger(v.n))))){ $('trafficOutput').innerHTML='<div class="error">النسب والمعاملات يجب ألا تكون سالبة، وعدد المحاور N عدد صحيح (1 أو أكثر).</div>';return}
 let gf=manual?Number(manual):gfCalc(g,years);if(!Number.isFinite(gf)||gf<0){$('trafficOutput').innerHTML='<div class="error">قيمة Growth Factor غير صالحة.</div>';return}
-let method=$('esalMethod').value;
-let trafficDesignLane=aadt*ddf*ldf, factor=trafficDesignLane*365*gf, total=0, rows=[], ignored=[];
-vehicles.forEach((v,i)=>{
- let isPassenger=/passenger|سيارات\\s*خاصة|ركوب/i.test(v.name);
- let ax=(String(v.axles).match(/\\d+/)||[])[0], multiplier=method==='lef'?(Number(ax)||1):1;
- if(isPassenger){ignored.push({name:v.name,pct:v.pct});let c=$('vehicleEsal'+i);if(c)c.textContent='مُهمل';return}
- let e=factor*(v.pct/100)*v.vdf*multiplier;total+=e;
- rows.push({name:v.name,pct:v.pct,axles:v.axles,vdf:v.vdf,multiplier,esal:e});
- let c=$('vehicleEsal'+i);if(c)c.textContent=fmt(e);
-});
-trafficData={method,aadt,g,years,ddf,ldf,gf,trafficDesignLane,w18:total,rows,ignored};
-$('trafficOutput').innerHTML=`<div class="grid"><div class="kpi"><label>Growth Factor</label><div class="metric">${gf.toFixed(4)}</div></div><div class="kpi"><label>Design-lane AADT</label><div class="metric">${fmt(trafficDesignLane)}</div></div><div class="kpi"><label>Design ESAL – W18</label><div class="metric">${fmt(total)}</div></div></div><h3>طريقة الحساب: ${method==='lef'?'LEF لكل محور × عدد المحاور (Example 5-1)':'Truck Factor لكل مركبة (Example 5-2)'}</h3><div class="step">GF = [(1 + r)^n − 1] / r = ${gf.toFixed(5)}.</div><div class="step">ESAL للفئة = AADT × 365 × GF × DDF × LDF × نسبة الفئة × المعامل${method==='lef'?' × عدد المحاور':' (Truck Factor للمركبة)' }.</div><div class="tablewrap"><table><tr><th>الفئة</th><th>النسبة</th><th>المعامل</th><th>مضاعف المحاور</th><th>ESAL</th></tr>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.pct}%</td><td>${r.vdf}</td><td>${r.multiplier}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table></div>${ignored.length?`<div class="note"><b>المركبات المستبعدة:</b> ${ignored.map(x=>`${x.name} (${x.pct}%) – Negligible كما في المثال المرجعي`).join('<br>')}</div>`:''}<div class="step">W18 = مجموع ESAL للفئات غير المهملة = <b>${fmt(total)}</b>.</div>`;
-
+let trafficDesignLane=aadt*ddf*ldf, factor=trafficDesignLane*365*gf, total=0, rows=[];
+vehicles.forEach((v,i)=>{let mode=$('trafficMethod').value;let axleCount=Number(v.n);let e=factor*(v.pct/100)*v.vdf*(mode==='lef'?axleCount:1);total+=e;rows.push({name:v.name,pct:v.pct,axles:v.axles,vdf:v.vdf,axleCount,esal:e});let cell=$('vehicleEsal'+i);if(cell)cell.textContent=fmt(e)});
+trafficData={method:$('trafficMethod').value,aadt,g,years,ddf,ldf,gf,trafficDesignLane,w18:total,rows};
+$('trafficOutput').innerHTML=`<div class="grid"><div class="kpi"><label>Growth Factor</label><div class="metric">${gf.toFixed(4)}</div></div><div class="kpi"><label>Design-lane AADT</label><div class="metric">${fmt(trafficDesignLane)}</div></div><div class="kpi"><label>Design ESAL – W18</label><div class="metric">${fmt(total)}</div></div></div>
+<h3>طريقة الحساب</h3><div class="step">1. معامل النمو: GF = [(1 + r)<sup>n</sup> − 1] / r = ${gf.toFixed(5)}.</div>
+<div class="step">2. المرور اليومي في مسرب التصميم = AADT × DDF × LDF = ${fmt(aadt)} × ${ddf} × ${ldf} = ${fmt(trafficDesignLane)} مركبة/يوم.</div>
+<div class="step">3. معامل مسرب التصميم f<sub>d</sub> = DDF × LDF = ${(ddf*ldf).toFixed(3)}. القانون المعروض بالأعلى يطبق حسب طريقة الحساب المختارة.</div>
+<div class="step">4. W18 = مجموع ESAL للفئات = <b>${fmt(total)}</b>.</div>
+<div class="tablewrap"><table><tr><th>الفئة</th><th>النسبة</th><th>LEF / Truck Factor</th><th>N</th><th>ESAL</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.pct}%</td><td>${r.vdf}</td><td>${$('trafficMethod').value==='lef'?r.axleCount:'—'}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table></div>`;
 };
 const zrTable=[[50,0],[60,-.253],[70,-.524],[75,-.674],[80,-.841],[85,-1.037],[90,-1.282],[91,-1.34],[92,-1.405],[93,-1.476],[94,-1.555],[95,-1.645],[96,-1.751],[97,-1.881],[98,-2.054],[99,-2.327],[99.9,-3.09]];
-function getZR(r){if(r<50||r>99.9)return NaN;for(let i=1;i<zrTable.length;i++){let [r1,z1]=zrTable[i-1],[r2,z2]=zrTable[i];if(r<=r2){let t=(r-r1)/(r2-r1);return z1+t*(z2-z1)}}return zrTable[zrTable.length-1][1]}
+function normInv(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416];if(p<.02425){let q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}let q=p-.5,r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+function getZR(r){if(r<50||r>99.9)return NaN;let hit=zrTable.find(x=>x[0]===r);if(hit)return hit[1];if(r>=50)return normInv(1-r/100);
+for(let i=1;i<zrTable.length;i++){let [r1,z1]=zrTable[i-1],[r2,z2]=zrTable[i];if(r<=r2){let t=(r-r1)/(r2-r1);return z1+t*(z2-z1)}}return zrTable[zrTable.length-1][1]}
 function logW18(sn,zr,so,dp,mr){return zr*so+9.36*Math.log10(sn+1)-.20+Math.log10(dp/(4.2-1.5))/(.40+1094/Math.pow(sn+1,5.19))+2.32*Math.log10(mr)-8.07}
 function requiredSN(w,zr,so,dp,mr){let target=Math.log10(w),lo=.001,hi=30;for(let i=0;i<180;i++){let mid=(lo+hi)/2;if(logW18(mid,zr,so,dp,mr)<target)lo=mid;else hi=mid}return (lo+hi)/2}
 function ceilTo(x,inc){return Math.ceil((x-1e-10)/inc)*inc}
@@ -250,6 +361,7 @@ let a1=val('a1'),a2=val('a2'),a3=val('a3'),m2=val('m2'),m3=val('m3'),inc=val('in
 let mins=[val('minAsphalt'),val('minBase'),val('minSubbase')];
 if(w<=0||rel<50||rel>99.9||so<=0||dp<=0||dp>=2.7||mrs<=0||mrb<=0||mrss<=0||[a1,a2,a3,m2,m3,inc].some(x=>x<=0)||mins.some(x=>x<0)){
 $('designOutput').innerHTML='<div class="error">تحقق من جميع المدخلات. يجب أن تكون W18 وMR والمعاملات موجبة، وReliability بين 50 و99.9%، وΔPSI أقل من 2.7.</div>';return}
+if($('aashtoMin').checked){let t=w<50000?[1,4]:w<=150000?[2,4]:w<=500000?[2.5,4]:w<=2000000?[3,6]:w<=7000000?[3.5,6]:[4,6];mins=[Math.max(mins[0],t[0]),Math.max(mins[1],t[1]),mins[2]]}
 let zr=getZR(rel);
 let sn1=requiredSN(w,zr,so,dp,mrb),sn2=requiredSN(w,zr,so,dp,mrss),sn3=requiredSN(w,zr,so,dp,mrs);
 let d1=ceilTo(Math.max(mins[0],sn1/a1),inc);
@@ -281,7 +393,7 @@ if(!designData){$('costOutput').innerHTML='<div class="error">احسب التص�
 let L=val('roadLength'),W=val('roadWidth'),prices=[val('costAsphalt'),val('costBase'),val('costSubbase')],ds=[designData.d1,designData.d2,designData.d3],names=['Asphalt','Base','Subbase'];
 if(L<=0||W<=0||prices.some(x=>x<0)){$('costOutput').innerHTML='<div class="error">أدخل أبعاداً موجبة وأسعاراً غير سالبة.</div>';return}
 let rows=ds.map((d,i)=>{let vol=L*W*d*.0254;return{name:names[i],d,vol,cost:vol*prices[i]}}),total=rows.reduce((s,r)=>s+r.cost,0);costData={L,W,rows,total};
-$('costOutput').innerHTML=`<table><tr><th>الطبقة</th><th>السماكة (inch)</th><th>الحجم (m³)</th><th>التكلفة</th></tr>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.d.toFixed(2)}</td><td>${r.vol.toFixed(2)}</td><td>${fmt(r.cost,2)}</td></tr>`).join('')}<tr><th colspan="3">الإجمالي</th><th>${fmt(total,2)}</th></tr></table>`;
+$('costOutput').innerHTML=`<table><tr><th>الطبقة</th><th>السماكة (inch)</th><th>الحجم (m³)</th><th>التكلفة</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.d.toFixed(2)}</td><td>${r.vol.toFixed(2)}</td><td>${fmt(r.cost,2)}</td></tr>`).join('')}<tr><th colspan="3">الإجمالي</th><th>${fmt(total,2)}</th></tr></table>`;
 };
 $('extractSoil').onclick=async()=>{
 let file=$('soilFile').files[0];if(!file){$('soilOutput').innerHTML='<div class="error">اختر ملف PDF أو TXT أولاً.</div>';return}
@@ -290,17 +402,33 @@ let definitions=[['CBR',/(?:\bCBR\b|California\s+Bearing\s+Ratio)[^\d%]{0,24}([\
 let found=[];for(let [k,re,unit] of definitions){let m=re.exec(txt);if(m){let pos=m.index, snippet=txt.slice(Math.max(0,pos-55),Math.min(txt.length,pos+110)).replace(/\s+/g,' ');let pg=(txt.slice(0,pos).match(/\[Page (\d+)\]/g)||[]).pop()||'TXT';found.push({k,v:m[1].replace(/,/g,''),unit,pg,snippet})}}
 if(!found.length){$('soilOutput').innerHTML='<div class="note">لم أعثر على قيم واضحة. قد يكون التقرير مصوّراً أو أن أسماء الاختبارات/تنسيقها مختلف. لا توجد قيم مفترضة.</div>';return}
 let ids={CBR:'soilCBR',MR:'soilMR',LL:'soilLL',PL:'soilPL',PI:'soilPI'};
-$('soilOutput').innerHTML=`<p><b>نتائج مرشحة – راجعي كل قيمة قبل اعتمادها:</b></p><table><tr><th>المؤشر</th><th>القيمة</th><th>الوحدة</th><th>المصدر</th><th>مقتطف</th><th>اعتماد</th></tr>${found.map((x,i)=>`<tr><td>${x.k}</td><td>${x.v}</td><td>${x.unit}</td><td>${x.pg}</td><td>${x.snippet}</td><td><button type="button" onclick="document.getElementById('${ids[x.k]}').value='${x.v}'">اعتماد القيمة</button></td></tr>`).join('')}</table><div class="note">الاستخراج آلي أولي بالكلمات المفتاحية وليس تفسيراً هندسياً مؤكداً. تأكدي من نوع الاختبار والوحدة والعينة قبل الاعتماد.</div>`;
-}catch(e){$('soilOutput').innerHTML=`<div class="error">تعذرت قراءة الملف: ${e.message}</div>`}
+$('soilOutput').innerHTML=`<p><b>نتائج مرشحة – راجعي كل قيمة قبل اعتمادها:</b></p><table><tr><th>المؤشر</th><th>القيمة</th><th>الوحدة</th><th>المصدر</th><th>مقتطف</th><th>اعتماد</th></tr>${found.map((x,i)=>`<tr><td>${x.k}</td><td>${x.v}</td><td>${x.unit}</td><td>${x.pg}</td><td>${esc(x.snippet)}</td><td><button type="button" onclick="document.getElementById('${ids[x.k]}').value='${x.v}'">اعتماد القيمة</button></td></tr>`).join('')}</table><div class="note">الاستخراج آلي أولي بالكلمات المفتاحية وليس تفسيراً هندسياً مؤكداً. تأكدي من نوع الاختبار والوحدة والعينة قبل الاعتماد.</div>`;
+}catch(e){$('soilOutput').innerHTML=`<div class="error">تعذرت قراءة الملف: ${esc(e.message)}</div>`}
 };
 $('applySoilMR').onclick=()=>{let mr=val('soilMR');if(mr>0){$('mrSubgrade').value=mr;alert('تم نقل قيمة MR إلى خانة MR للتربة. راجع الوحدة والقيمة قبل الحساب.')}else alert('أدخل MR صالحاً أولاً.')};
 $('refreshReport').onclick=()=>{
 let out=`<h2>Flexible Pavement Design Report</h2><p>تاريخ التقرير: ${new Date().toLocaleDateString()}</p>`;
-if(trafficData){out+=`<h3>بيانات المرور ونتائج W18</h3><p>AADT=${fmt(trafficData.aadt)} veh/day; growth=${(trafficData.g*100).toFixed(2)}%; design period=${trafficData.years} years; DDF=${trafficData.ddf}; LDF=${trafficData.ldf}; GF=${trafficData.gf.toFixed(5)}.</p><p><b>W18 = ${fmt(trafficData.w18)}</b></p><table><tr><th>الفئة</th><th>النسبة</th><th>Axle configuration</th><th>VDF</th><th>ESAL</th></tr>${trafficData.rows.map(r=>`<tr><td>${r.name}</td><td>${r.pct}%</td><td>${r.axles}</td><td>${r.vdf}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table>`}else out+='<p>لم يتم حساب المرور.</p>';
-if(designData){let d=designData;out+=`<h3>مدخلات ونتائج التصميم</h3><p>Reliability=${d.rel}%; ZR=${d.zr.toFixed(3)}; So=${d.so}; ΔPSI=${d.dp}; MR base=${fmt(d.mrb)} psi; MR subbase=${fmt(d.mrss)} psi; MR subgrade=${fmt(d.mrs)} psi.</p><p>SN1=${d.sn1.toFixed(3)}, SN2=${d.sn2.toFixed(3)}, SN3=${d.sn3.toFixed(3)}.</p><table><tr><th>Layer</th><th>Thickness (in)</th><th>Thickness (cm)</th></tr><tr><td>Asphalt</td><td>${d.d1.toFixed(2)}</td><td>${(d.d1*2.54).toFixed(2)}</td></tr><tr><td>Base</td><td>${d.d2.toFixed(2)}</td><td>${(d.d2*2.54).toFixed(2)}</td></tr><tr><td>Subbase</td><td>${d.d3.toFixed(2)}</td><td>${(d.d3*2.54).toFixed(2)}</td></tr></table>`}else out+='<p>لم يتم حساب التصميم.</p>';
-if(costData){out+=`<h3>الكميات والتكلفة</h3><p>Road dimensions: ${costData.L} m × ${costData.W} m.</p><table><tr><th>Layer</th><th>Volume (m³)</th><th>Cost</th></tr>${costData.rows.map(r=>`<tr><td>${r.name}</td><td>${r.vol.toFixed(2)}</td><td>${fmt(r.cost,2)}</td></tr>`).join('')}<tr><th>Total</th><th></th><th>${fmt(costData.total,2)}</th></tr></table>`}
+if(trafficData){out+=`<h3>بيانات المرور ونتائج W18</h3><p>Method=${trafficData.method==='lef'?'LEF per axle':'Truck Factor'}; AADT=${fmt(trafficData.aadt)} veh/day; growth=${(trafficData.g*100).toFixed(2)}%; design period=${trafficData.years} years; DDF=${trafficData.ddf}; LDF=${trafficData.ldf}; GF=${trafficData.gf.toFixed(5)}.</p><p><b>W18 = ${fmt(trafficData.w18)}</b></p><table><tr><th>الفئة</th><th>النسبة</th><th>Axle configuration</th><th>LEF / Truck Factor</th><th>N</th><th>ESAL</th></tr>${trafficData.rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.pct}%</td><td>${esc(r.axles)}</td><td>${r.vdf}</td><td>${trafficData.method==='lef'?r.axleCount:'—'}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table>`}else out+='<p>لم يتم حساب المرور.</p>';
+if(designData){let d=designData;out+=`<h3>مدخلات ونتائج التصميم</h3><p>Reliability=${d.rel}%; ZR=${d.zr.toFixed(3)}; So=${d.so}; ΔPSI=${d.dp}; MR base=${fmt(d.mrb)} psi; MR subbase=${fmt(d.mrss)} psi; MR subgrade=${fmt(d.mrs)} psi.</p><p>a1=${d.a1}; a2=${d.a2}; a3=${d.a3}; m2=${d.m2}; m3=${d.m3}; rounding=${d.inc} in; minimum thickness used (AC / Base / Subbase)=${d.mins.join(' / ')} in.</p><p>SN1=${d.sn1.toFixed(3)}, SN2=${d.sn2.toFixed(3)}, SN3=${d.sn3.toFixed(3)}.</p><table><tr><th>Layer</th><th>Thickness (in)</th><th>Thickness (cm)</th></tr><tr><td>Asphalt</td><td>${d.d1.toFixed(2)}</td><td>${(d.d1*2.54).toFixed(2)}</td></tr><tr><td>Base</td><td>${d.d2.toFixed(2)}</td><td>${(d.d2*2.54).toFixed(2)}</td></tr><tr><td>Subbase</td><td>${d.d3.toFixed(2)}</td><td>${(d.d3*2.54).toFixed(2)}</td></tr></table>`}else out+='<p>لم يتم حساب التصميم.</p>';
+if(costData){out+=`<h3>الكميات والتكلفة</h3><p>Road dimensions: ${costData.L} m × ${costData.W} m.</p><table><tr><th>Layer</th><th>Volume (m³)</th><th>Cost</th></tr>${costData.rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.vol.toFixed(2)}</td><td>${fmt(r.cost,2)}</td></tr>`).join('')}<tr><th>Total</th><th></th><th>${fmt(costData.total,2)}</th></tr></table>`}
 out+='<p class="small muted">ملاحظة: تقرير تعليمي أولي. يجب مراجعة القيم والوحدات والمعاملات والنتائج من مهندس مختص قبل الاعتماد.</p>';$('reportContent').innerHTML=out;
 };
+function esc(t){return String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function staleDesign(){designData=costData=null;$('designOutput').innerHTML=$('costOutput').innerHTML='';$('reportContent').innerHTML='<p class="muted">تغيّرت المدخلات. أعد الحساب ثم حدّث التقرير.</p>'}
+function staleTraffic(){trafficData=null;$('trafficOutput').innerHTML='';vehicles.forEach((v,i)=>{let c=$('vehicleEsal'+i);if(c)c.textContent='—'});$('reportContent').innerHTML='<p class="muted">تغيّرت المدخلات. أعد الحساب ثم حدّث التقرير.</p>'}
+for(const ev of ['input','change']){$('traffic').addEventListener(ev,e=>{if(e.target.closest('#lefBox'))return;if(e.target.id==='growth'||e.target.id==='years')$('gfManual').value='';staleTraffic()});$('design').addEventListener(ev,staleDesign)}
+for(const id of ['addVehicle','resetTraffic','loadEx51','loadEx52'])$(id).addEventListener('click',staleTraffic);
+$('trafficTable').addEventListener('click',e=>{if(e.target.dataset.remove!==undefined)staleTraffic()},true);
+$('copyW18').addEventListener('click',()=>{if(trafficData)staleDesign()});
+$('applySoilMR').addEventListener('click',staleDesign);
+function lef(L,L2,sn,pt){let G=Math.log10((4.2-pt)/2.7),beta=(x,l)=>.4+.081*Math.pow(x+l,3.23)/(Math.pow(sn+1,5.19)*Math.pow(l,3.23));return Math.pow(10,-(4.79*Math.log10(19)-4.79*Math.log10(L+L2)+4.33*Math.log10(L2)+G/beta(L,L2)-G/beta(18,1)))}
+function showLef(){let L=val('lefLoad'),sn=val('lefSN'),pt=val('lefPt');$('lefOut').textContent=L>0&&sn>0&&pt>=1.5&&pt<4.2?lef(L,val('lefType'),sn,pt).toPrecision(4):'—'}
+$('lefBox').addEventListener('input',showLef);$('lefBox').addEventListener('change',showLef);showLef();
+$('cbrToMr').onclick=()=>{let c=val('soilCBR');if(!(c>0)){alert('أدخل CBR أولاً.');return}$('soilMR').value=Math.round(1500*c);$('soilOutput').innerHTML=`<div class="note">تقدير: MR = 1500 × CBR = ${fmt(1500*c)} psi. العلاقة تقريبية ومناسبة للتربة الناعمة بـ CBR حوالي 10 أو أقل${c>10?'، وقيمتك أعلى من ذلك فلا تعتمد عليها بدون فحص MR':''}.</div>`};
+const fields=()=>[...document.querySelectorAll('input[id]:not([type=file]),select[id]')];
+$('saveProject').onclick=()=>{let data={fields:Object.fromEntries(fields().map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])),vehicles},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='pavement-project.json';a.click()};
+$('openProject').onclick=()=>$('projectFile').click();
+$('projectFile').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data.vehicles)||!data.fields)throw 0;for(const el of fields())if(el.id in data.fields){if(el.type==='checkbox')el.checked=!!data.fields[el.id];else el.value=data.fields[el.id]}vehicles=data.vehicles.map(v=>({name:String(v.name),axles:String(v.axles),n:Number(v.n),pct:Number(v.pct),vdf:Number(v.vdf)}));updateTrafficMethod();renderVehicles();showLef();staleTraffic();staleDesign();alert('تم فتح المشروع. أعد الحساب.')}catch{alert('ملف المشروع غير صالح.')}e.target.value=''};
 $('refreshReport').click();
 </script>
 </body></html>
