@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flexible Pavement Studio | v5</title>
+<title>Flexible Pavement Studio | Engineering Edition</title>
 <style>
 :root{--bg:#f3f6fb;--paper:#fff;--ink:#17243a;--muted:#66758b;--line:#dbe3ed;--blue:#175cd3;--blue2:#eaf1ff;--green:#087443;--amber:#8a4b08;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -33,10 +33,49 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 #sectionSketch{width:100%;max-width:700px;display:block;margin:auto}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 @media print{header,.tabs,.no-print,button{display:none!important}body{background:white}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}main{max-width:none;margin:0}}
+
+/* Engineering edition visual refresh */
+:root{--bg:#eef2f6;--paper:#ffffff;--ink:#172b3a;--muted:#667987;--line:#d8e1e8;--blue:#087e83;--blue2:#e5f4f3;--green:#16765b;--amber:#9a641c;--red:#b43b36;--navy:#102b3a;--teal:#16a0a0}
+body{background:radial-gradient(ellipse at 12% 0%,#e0efee 0,transparent 32%),linear-gradient(180deg,#f3f6f8 0%,#edf2f5 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:.05px}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#102b3a 0%,#164653 58%,#087e83 100%);padding:27px max(18px,calc((100% - 1220px)/2) 30px);box-shadow:0 10px 30px #102b3a24}
+header:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff20;border-radius:50%;left:-95px;top:-220px;box-shadow:0 0 0 34px #ffffff08,0 0 0 72px #ffffff06}
+.brandline{display:flex;align-items:center;gap:16px;position:relative;z-index:1}.brandmark{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#e7ffff,#8bd4cf);color:#123c45;font-weight:950;font-size:21px;box-shadow:0 8px 22px #061b242e;direction:ltr}
+header h1{margin:0;font-size:clamp(23px,3vw,31px);font-weight:850;letter-spacing:.2px}header p{margin:4px 0 0;color:#d2e8e8;font-size:14px}.eyebrow{font-size:10px;letter-spacing:2px;color:#8ed8d2;font-weight:800;margin-bottom:2px;direction:ltr;text-align:right}
+.header-meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0 74px;position:relative;z-index:1}.header-meta span{border:1px solid #ffffff35;background:#ffffff10;color:#e3f4f3;padding:5px 10px;border-radius:999px;font-size:10px;letter-spacing:.8px;font-weight:800;direction:ltr}
+main{max-width:1220px;margin:26px auto;padding:0 20px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 20px;padding:8px;background:#e3eaee;border:1px solid #d5e0e5;border-radius:16px;box-shadow:inset 0 1px 2px #173a4b08}
+button{border:1px solid #d9e3e8;border-radius:11px;padding:10px 14px;background:#f4f7f8;color:#385260;font-size:13px;font-weight:750;transition:transform .16s,background .16s,border-color .16s,box-shadow .16s}
+button:hover{transform:translateY(-1px);border-color:#8bbfbd;box-shadow:0 5px 14px #16465312}
+button.primary,.tab.active{background:linear-gradient(135deg,#087e83,#12636e);border-color:#087e83;color:#fff;box-shadow:0 5px 14px #087e8328}
+.panel.active{animation:panelIn .24s ease-out}@keyframes panelIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{border:1px solid #dce5e9;border-radius:18px;padding:22px;margin-bottom:17px;box-shadow:0 7px 24px #193d4b0b;background:linear-gradient(180deg,#fff,#fdffff)}
+h2{font-size:19px;font-weight:850;color:#173847;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #e7edef;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:5px;height:23px;border-radius:5px;background:linear-gradient(180deg,#16a0a0,#1b6571);display:inline-block}
+h3{font-size:15px;color:#24515d;font-weight:800;margin:22px 0 10px}
+.grid{gap:14px}
+label{font-size:12px;color:#405967;font-weight:800;margin-bottom:6px}
+input,select,textarea{border:1px solid #cbd9df;border-radius:10px;padding:10px 12px;background:#fbfdfd;transition:border-color .15s,box-shadow .15s;font-size:14px}
+input:hover,select:hover,textarea:hover{border-color:#9ab9bd}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#07868a;box-shadow:0 0 0 3px #07868a1b;background:white}
+.hint,.muted{color:#70828c}.hint{line-height:1.8}
+.note,.success,.error{border-radius:12px;padding:13px 15px;margin:14px 0;font-size:13px}
+.note{background:#fff8eb;border:1px solid #f0dfbd;color:#77521b}.success{background:#eaf7f2;border:1px solid #c1e6d7;color:#17634d}.error{background:#fff0ef;border:1px solid #f3cfcc;color:#963d37}
+.kpi{background:linear-gradient(145deg,#f7fbfb,#edf6f6);border:1px solid #d5e7e6;border-radius:15px;padding:16px;min-height:92px}
+.kpi label{color:#617983;font-size:11px;letter-spacing:.2px}.metric{font-size:clamp(22px,3vw,29px);font-weight:900;color:#087e83;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums}
+.step{border-right:4px solid #159496;background:#f1f8f8;border-radius:10px;padding:12px 14px;margin:9px 0;color:#294b55;font-size:13px}
+.tablewrap{border:1px solid #dce6e9;border-radius:12px;overflow:auto;margin:10px 0}
+table{font-size:12px;min-width:560px}th{background:#eaf2f3;color:#294b56;font-weight:850;white-space:nowrap}td,th{border-bottom:1px solid #e2eaed;padding:10px 9px}tbody tr:nth-child(even){background:#f9fbfb}td input{min-width:86px}
+.actions{gap:10px;margin-top:17px}.actions button{min-width:130px}
+#sectionSketch{filter:drop-shadow(0 8px 12px #173a4b14)}
+footer{margin-top:32px;border-top:1px solid #dce5e9;background:#e8eff1;padding:22px;color:#6b7d86}
+@media(max-width:850px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.header-meta{margin-right:0}}
+@media(max-width:560px){header{padding:21px 17px}.brandmark{width:48px;height:48px;border-radius:14px}.eyebrow{font-size:8px;letter-spacing:1.2px}header p{font-size:12px}.header-meta{margin:14px 0 0;gap:6px}.header-meta span{font-size:9px}main{padding:0 12px;margin:16px auto}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}.tab{padding:10px 7px;font-size:12px}.card{padding:16px;border-radius:15px}h2{font-size:17px}.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.actions button{flex:1 1 100%}.metric{font-size:22px}}
+@media print{body{background:white}header{background:#164653!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.card{border:1px solid #bbb}}
+
 </style>
 </head>
 <body>
-<header><h1>Flexible Pavement Studio</h1><p>منصة مبسطة لحساب المرور وتصميم الرصف المرن وإعداد تقرير التصميم</p></header>
+<header><div class="brandline"><div class="brandmark">FP</div><div><div class="eyebrow">PAVEMENT ENGINEERING WORKSPACE</div><h1>Flexible Pavement Studio</h1><p>منصة هندسية لحساب المرور وتصميم الرصف المرن وإعداد تقارير التصميم</p></div></div><div class="header-meta"><span> AASHTO 1993 </span><span> ESAL ANALYSIS </span><span> SOIL DATA </span></div></header>
 <main>
 <div class="tabs no-print">
 <button class="tab active" data-tab="start">ابدأ</button>
@@ -70,7 +109,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <section id="traffic" class="panel">
 <div class="card">
 <h2>أولاً: حساب أحمال المرور المكافئة W18</h2>
-<p class="hint">أدخل بيانات المرور. يُستخدم معامل VDF كعدد ESAL المكافئ لكل مركبة من الفئة المحددة، لذلك لا تضربه بعدد المحاور مرة أخرى. اكتب تكوين المحاور للتوثيق فقط.</p>
+<p class="hint">اختَر طريقة الحل المطابقة للمرجع: LEF لكل محور (Example 5-1) أو Truck Factor لكل مركبة (Example 5-2). لا تخلط بين الطريقتين.</p><div class="grid"><div><label>طريقة حساب ESAL</label><select id="esalMethod"><option value="lef">LEF لكل محور – Example 5-1</option><option value="tf">Truck Factor لكل مركبة – Example 5-2</option></select></div></div>
 <div class="grid">
 <div><label>AADT (مركبة/يوم، الاتجاهان)</label><input id="aadt" type="number" min="0" value="12000"></div>
 <div><label>معدل النمو السنوي (%)</label><input id="growth" type="number" step=".1" value="4"></div>
@@ -80,7 +119,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div><label>Growth Factor (اختياري)</label><input id="gfManual" type="number" min="0" step=".0001" placeholder="اتركه فارغاً ليُحسب تلقائياً"></div>
 </div>
 <h3>فئات المركبات</h3>
-<div class="tablewrap"><table id="trafficTable"><thead><tr><th>الفئة</th><th>نسبة المركبات %</th><th>تكوين المحاور</th><th>VDF (ESAL/vehicle)</th><th>ESAL للفئة</th><th class="no-print">حذف</th></tr></thead><tbody></tbody></table></div>
+<div class="tablewrap"><table id="trafficTable"><thead><tr><th>الفئة</th><th>نسبة المركبات %</th><th>تكوين المحاور</th><th>LEF / Truck Factor</th><th>ESAL للفئة</th><th class="no-print">حذف</th></tr></thead><tbody></tbody></table></div>
 <div class="actions no-print"><button id="addVehicle">إضافة فئة</button><button id="resetTraffic">استعادة بيانات المثال التوضيحي</button><button class="primary" id="calcTraffic">احسب W18</button></div>
 <div id="trafficOutput"></div>
 <div class="note">تنبيه: قيم VDF الافتراضية داخل المثال توضيحية فقط وليست معاملات معتمدة. استبدلها بقيم مشروعك. مجموع نسب الفئات يجب أن يساوي 100% تقريباً.</div>
@@ -159,7 +198,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 </section>
 <div class="note"><b>حدود الاستخدام:</b> النتائج تعليمية ومبدئية. يجب مراجعة المدخلات، معاملات المواد، متطلبات المواصفات المحلية، قيود السماكات، والتحقق من الحسابات قبل أي اعتماد هندسي أو تنفيذ. لا يحل التطبيق محل مراجعة مهندس مختص.</div>
 </main>
-<footer>Flexible Pavement Studio v5 · واجهة عربية · يعمل على المتصفح</footer>
+<footer>Flexible Pavement Studio · Engineering Edition · يعمل على المتصفح</footer>
 <script>
 const $=id=>document.getElementById(id), val=id=>Number($(id).value);
 let trafficData=null, designData=null, costData=null;
@@ -185,15 +224,19 @@ let pctSum=vehicles.reduce((s,v)=>s+Number(v.pct||0),0);
 if(Math.abs(pctSum-100)>0.5){$('trafficOutput').innerHTML=`<div class="error">مجموع نسب فئات المركبات = ${pctSum.toFixed(1)}%. يجب أن يكون قريباً من 100%.</div>`;return}
 if(vehicles.some(v=>v.pct<0||v.vdf<0)){ $('trafficOutput').innerHTML='<div class="error">النسب ومعاملات VDF يجب ألا تكون سالبة.</div>';return}
 let gf=manual?Number(manual):gfCalc(g,years);if(!Number.isFinite(gf)||gf<0){$('trafficOutput').innerHTML='<div class="error">قيمة Growth Factor غير صالحة.</div>';return}
-let trafficDesignLane=aadt*ddf*ldf, factor=trafficDesignLane*365*gf, total=0, rows=[];
-vehicles.forEach((v,i)=>{let e=factor*(v.pct/100)*v.vdf;total+=e;rows.push({name:v.name,pct:v.pct,axles:v.axles,vdf:v.vdf,esal:e});let cell=$('vehicleEsal'+i);if(cell)cell.textContent=fmt(e)});
-trafficData={aadt,g,years,ddf,ldf,gf,trafficDesignLane,w18:total,rows};
-$('trafficOutput').innerHTML=`<div class="grid"><div class="kpi"><label>Growth Factor</label><div class="metric">${gf.toFixed(4)}</div></div><div class="kpi"><label>Design-lane AADT</label><div class="metric">${fmt(trafficDesignLane)}</div></div><div class="kpi"><label>Design ESAL – W18</label><div class="metric">${fmt(total)}</div></div></div>
-<h3>طريقة الحساب</h3><div class="step">1. معامل النمو: GF = [(1 + r)<sup>n</sup> − 1] / r = ${gf.toFixed(5)}.</div>
-<div class="step">2. المرور اليومي في مسرب التصميم = AADT × DDF × LDF = ${fmt(aadt)} × ${ddf} × ${ldf} = ${fmt(trafficDesignLane)} مركبة/يوم.</div>
-<div class="step">3. لكل فئة: ESAL<sub>i</sub> = AADT × 365 × GF × DDF × LDF × P<sub>i</sub> × VDF<sub>i</sub>.</div>
-<div class="step">4. W18 = مجموع ESAL للفئات = <b>${fmt(total)}</b>.</div>
-<div class="tablewrap"><table><tr><th>الفئة</th><th>النسبة</th><th>VDF</th><th>ESAL</th></tr>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.pct}%</td><td>${r.vdf}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table></div>`;
+let method=$('esalMethod').value;
+let trafficDesignLane=aadt*ddf*ldf, factor=trafficDesignLane*365*gf, total=0, rows=[], ignored=[];
+vehicles.forEach((v,i)=>{
+ let isPassenger=/passenger|سيارات\\s*خاصة|ركوب/i.test(v.name);
+ let ax=(String(v.axles).match(/\\d+/)||[])[0], multiplier=method==='lef'?(Number(ax)||1):1;
+ if(isPassenger){ignored.push({name:v.name,pct:v.pct});let c=$('vehicleEsal'+i);if(c)c.textContent='مُهمل';return}
+ let e=factor*(v.pct/100)*v.vdf*multiplier;total+=e;
+ rows.push({name:v.name,pct:v.pct,axles:v.axles,vdf:v.vdf,multiplier,esal:e});
+ let c=$('vehicleEsal'+i);if(c)c.textContent=fmt(e);
+});
+trafficData={method,aadt,g,years,ddf,ldf,gf,trafficDesignLane,w18:total,rows,ignored};
+$('trafficOutput').innerHTML=`<div class="grid"><div class="kpi"><label>Growth Factor</label><div class="metric">${gf.toFixed(4)}</div></div><div class="kpi"><label>Design-lane AADT</label><div class="metric">${fmt(trafficDesignLane)}</div></div><div class="kpi"><label>Design ESAL – W18</label><div class="metric">${fmt(total)}</div></div></div><h3>طريقة الحساب: ${method==='lef'?'LEF لكل محور × عدد المحاور (Example 5-1)':'Truck Factor لكل مركبة (Example 5-2)'}</h3><div class="step">GF = [(1 + r)^n − 1] / r = ${gf.toFixed(5)}.</div><div class="step">ESAL للفئة = AADT × 365 × GF × DDF × LDF × نسبة الفئة × المعامل${method==='lef'?' × عدد المحاور':' (Truck Factor للمركبة)' }.</div><div class="tablewrap"><table><tr><th>الفئة</th><th>النسبة</th><th>المعامل</th><th>مضاعف المحاور</th><th>ESAL</th></tr>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.pct}%</td><td>${r.vdf}</td><td>${r.multiplier}</td><td>${fmt(r.esal)}</td></tr>`).join('')}</table></div>${ignored.length?`<div class="note"><b>المركبات المستبعدة:</b> ${ignored.map(x=>`${x.name} (${x.pct}%) – Negligible كما في المثال المرجعي`).join('<br>')}</div>`:''}<div class="step">W18 = مجموع ESAL للفئات غير المهملة = <b>${fmt(total)}</b>.</div>`;
+
 };
 const zrTable=[[50,0],[60,-.253],[70,-.524],[75,-.674],[80,-.841],[85,-1.037],[90,-1.282],[91,-1.34],[92,-1.405],[93,-1.476],[94,-1.555],[95,-1.645],[96,-1.751],[97,-1.881],[98,-2.054],[99,-2.327],[99.9,-3.09]];
 function getZR(r){if(r<50||r>99.9)return NaN;for(let i=1;i<zrTable.length;i++){let [r1,z1]=zrTable[i-1],[r2,z2]=zrTable[i];if(r<=r2){let t=(r-r1)/(r2-r1);return z1+t*(z2-z1)}}return zrTable[zrTable.length-1][1]}
